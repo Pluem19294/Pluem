@@ -452,6 +452,146 @@
     .reset-btn:hover, .reset-btn:active { opacity: 1; background: rgba(255, 0, 0, 0.8); border-color: red; }
 
     .solid-box-icon { stroke: none !important; }
+        /* =========================================
+       🌟 สไตล์สำหรับหน้า "ตั้งค่า" (Settings)
+       ========================================= */
+    .app-page {
+      display: none; /* ซ่อนหน้าจออื่นไว้ก่อน */
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      background: #f4f5f9; /* สีพื้นหลังเทาอ่อน */
+    }
+    .app-page.active {
+      display: flex; /* แสดงผลเฉพาะหน้าที่ active */
+    }
+    .app-page::-webkit-scrollbar { display: none; }
+
+    .settings-header {
+      padding: calc(env(safe-area-inset-top) + 20px) 20px 15px 20px;
+      text-align: center;
+      background: #f4f5f9;
+    }
+    .settings-header h1 {
+      color: #1a1c8f;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .settings-content {
+      padding: 0 16px 100px 16px; /* เว้นที่ให้ bottom nav */
+    }
+
+    .settings-subtitle {
+      font-size: 14px;
+      color: #1a1c8f;
+      font-weight: 600;
+      margin-bottom: 2px;
+      padding-left: 4px;
+    }
+    .settings-desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    .settings-group {
+      background: #ffffff;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+
+    .settings-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+    .settings-item:active {
+      background: #f9f9f9;
+    }
+
+    .settings-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 16px;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    /* สีของไอคอน */
+    .icon-green { background: #e8f5e9; color: #4caf50; }
+    .icon-purple { background: #ede7f6; color: #5e35b1; }
+    .icon-blue { background: #e3f2fd; color: #1e88e5; }
+    .icon-grey { background: #f5f5f5; color: #757575; }
+    .icon-red { background: #ffebee; color: #e53935; }
+
+    .settings-text {
+      flex: 1;
+    }
+    .settings-text h3 {
+      font-size: 15px;
+      color: #222;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .settings-text p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* สวิตช์เปิด/ปิด (Toggle Switch) */
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider {
+      background-color: #1a1c8f;
+    }
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* สีข้อความแดงสำหรับปุ่มยกเลิก */
+    .text-red h3 { color: #d32f2f; }
   </style>
 </head>
 <body>
@@ -643,7 +783,112 @@
 
         <div style="height: 20px;"></div>
       </div>
+    
     </div>
+          <!-- =========================================
+           🌟 หน้า "ตั้งค่า" (Settings)
+           ========================================= -->
+      <div id="page-settings" class="app-page">
+        <div class="settings-header">
+          <h1>การตั้งค่า</h1>
+        </div>
+        
+        <div class="settings-content">
+          <div class="settings-subtitle">ปรับแต่งฟังก์ชันของแอปพลิเคชัน</div>
+          <div class="settings-desc">จัดการรหัสผ่าน การเข้าถึง ปรับแต่งสิทธิ์</div>
+
+          <!-- กลุ่มที่ 1: เปลี่ยนรหัสผ่าน -->
+          <div class="settings-group">
+            <div class="settings-item">
+              <div class="settings-icon icon-green"><i class="fa-solid fa-lock"></i></div>
+              <div class="settings-text">
+                <h3>เปลี่ยนรหัสผ่าน</h3>
+                <p>เปลี่ยนรหัสผ่านในรูปแบบ PIN</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- กลุ่มที่ 2: ความปลอดภัย -->
+          <div class="settings-group">
+            <div class="settings-item">
+              <div class="settings-icon icon-purple"><i class="fa-solid fa-fingerprint"></i></div>
+              <div class="settings-text">
+                <h3>ใช้งานด้วยอัตลักษณ์บุคคล</h3>
+                <p>การเข้าถึงด้วยอัตลักษณ์ เช่น ลายนิ้วมือ ใบหน้า</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="settings-item">
+              <div class="settings-icon icon-purple"><i class="fa-solid fa-bell"></i></div>
+              <div class="settings-text">
+                <h3>การแจ้งเตือน</h3>
+                <p>รายละเอียดอื่น ๆ ของ แอปพลิเคชัน ThaID</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-icon icon-blue"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div class="settings-text">
+                <h3>ประวัติการลงทะเบียน</h3>
+                <p>ประวัติการลงทะเบียนในอุปกรณ์ที่ผ่านมา</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- กลุ่มที่ 3: ข้อมูลแอป -->
+          <div class="settings-group">
+            <div class="settings-item">
+              <div class="settings-icon icon-blue"><i class="fa-solid fa-circle-info"></i></div>
+              <div class="settings-text">
+                <h3>เกี่ยวกับ</h3>
+                <p>เวอร์ชัน 3.2.2 (320202)</p>
+              </div>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-icon icon-blue"><i class="fa-solid fa-mobile-screen-button"></i></div>
+              <div class="settings-text">
+                <h3>ย้ายอุปกรณ์</h3>
+                <p>แสดง QR Code สำหรับย้ายไปยังอุปกรณ์ใหม่</p>
+              </div>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-icon icon-blue"><i class="fa-solid fa-certificate"></i></div>
+              <div class="settings-text">
+                <h3>จัดการ Trust Application</h3>
+                <p>ให้สิทธิการเข้าถึงโดยไม่ยืนยันตัวตนเพิ่มเติม</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- กลุ่มที่ 4: ออกจากระบบ -->
+          <div class="settings-group">
+            <div class="settings-item text-red">
+              <div class="settings-icon icon-red"><i class="fa-solid fa-circle-xmark"></i></div>
+              <div class="settings-text">
+                <h3>ยกเลิกการใช้งาน</h3>
+                <p>ยกเลิกการใช้งาน แอปพลิเคชัน ThaID</p>
+              </div>
+            </div>
+            
+            <div class="settings-item">
+              <div class="settings-icon icon-grey"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+              <div class="settings-text">
+                <h3>ออกจากระบบ</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
     <div class="bottom-nav">
       <div class="chat-fab" onclick="alert('เปิดแชทสอบถามเจ้าหน้าที่')">
@@ -655,8 +900,10 @@
         </svg>
       </div>
 
-      <button class="nav-item active"><i class="fa-solid fa-house"></i><span>หน้าหลัก</span></button>
-      <button class="nav-item"><i class="fa-solid fa-file-lines"></i><span>เอกสาร</span></button>
+      <!-- จากของเดิม ให้แก้เป็น 4 บรรทัดนี้ -->
+      <button class="nav-item active" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>หน้าหลัก</span></button>
+      <button class="nav-item" onclick="switchTab('documents')"><i class="fa-solid fa-file-lines"></i><span>เอกสาร</span></button>
+
 
       <button class="nav-item nav-scan">
         <div class="scan-btn">
@@ -673,8 +920,10 @@
         <span>สแกน</span>
       </button>
 
-      <button class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติ</span></button>
-      <button class="nav-item"><i class="fa-solid fa-sliders"></i><span>ตั้งค่า</span></button>
+      <!-- ปุ่มสแกนไม่ต้องแก้ -->
+      
+      <button class="nav-item" onclick="switchTab('history')"><i class="fa-solid fa-clock-rotate-left"></i><span>ประวัติ</span></button>
+      <button class="nav-item" onclick="switchTab('settings')"><i class="fa-solid fa-sliders"></i><span>ตั้งค่า</span></button>
     </div>
 
   </div>
@@ -1123,6 +1372,38 @@
         ['avatar', 'front', 'back', ...SLOT_TYPES].forEach(k => localStorage.removeItem('thaid_' + k));
         location.reload();
       }
+          // ==========================================
+    // 🌟 ระบบสลับหน้าจอ (Tab Navigation)
+    // ==========================================
+    function switchTab(tabName) {
+      // ซ่อนหน้าหลัก
+      document.querySelector('.main-scroll-area').style.display = 'none';
+
+      // ซ่อนทุกหน้าต่าง
+      document.querySelectorAll('.app-page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      // ถ้าเป็นหน้าหลัก ให้โชว์หน้าหลัก
+      if (tabName === 'home') {
+        document.querySelector('.main-scroll-area').style.display = 'flex';
+      } else {
+        // ถ้าเป็นหน้าอื่น ให้โชว์หน้านั้น
+        const targetPage = document.getElementById('page-' + tabName);
+        if(targetPage) targetPage.classList.add('active');
+      }
+
+      // เปลี่ยนสีปุ่มที่แถบด้านล่าง
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // หาปุ่มที่ถูกกดแล้วใส่สี
+      if (tabName === 'home') document.querySelectorAll('.bottom-nav .nav-item')[0].classList.add('active');
+      if (tabName === 'documents') document.querySelectorAll('.bottom-nav .nav-item')[1].classList.add('active');
+      if (tabName === 'history') document.querySelectorAll('.bottom-nav .nav-item')[3].classList.add('active');
+      if (tabName === 'settings') document.querySelectorAll('.bottom-nav .nav-item')[4].classList.add('active');
+    }
     }
   </script>
 </body>
