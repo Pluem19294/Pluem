@@ -1367,12 +1367,14 @@
       event.target.value = '';
     }
 
-    function resetImages() {
+        function resetImages() {
       if (confirm('คุณต้องการล้างรูปภาพทั้งหมดและเริ่มต้นใหม่หรือไม่?')) {
         ['avatar', 'front', 'back', ...SLOT_TYPES].forEach(k => localStorage.removeItem('thaid_' + k));
         location.reload();
       }
-          // ==========================================
+    } // 👈 ปิดฟังก์ชัน resetImages ตรงนี้
+
+    // ==========================================
     // 🌟 ระบบสลับหน้าจอ (Tab Navigation)
     // ==========================================
     function switchTab(tabName) {
@@ -1403,7 +1405,6 @@
       if (tabName === 'documents') document.querySelectorAll('.bottom-nav .nav-item')[1].classList.add('active');
       if (tabName === 'history') document.querySelectorAll('.bottom-nav .nav-item')[3].classList.add('active');
       if (tabName === 'settings') document.querySelectorAll('.bottom-nav .nav-item')[4].classList.add('active');
-    }
     }
   </script>
 </body>
