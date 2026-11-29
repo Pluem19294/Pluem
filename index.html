@@ -592,20 +592,21 @@
 
     /* สีข้อความแดงสำหรับปุ่มยกเลิก */
     .text-red h3 { color: #d32f2f; }
-        /* =========================================
-       🌟 สไตล์สำหรับหน้า "สแกน QR Code"
+            /* =========================================
+       🌟 สไตล์สำหรับหน้า "สแกน QR Code" (เวอร์ชันใหม่)
        ========================================= */
     .scan-page {
       display: none;
-      position: absolute;
+      position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: #0f0f0f; /* สีดำ */
+      background: #000;
       z-index: 500;
       flex-direction: column;
+      font-family: 'LINE Seed Sans TH', sans-serif; /* บังคับฟอนต์ */
     }
     .scan-page.active { display: flex !important; }
 
-    /* แถบ Header สีน้ำเงิน */
+    /* Header */
     .scan-header {
       background: #303790;
       padding: calc(env(safe-area-inset-top) + 15px) 20px 20px 20px;
@@ -613,8 +614,6 @@
       align-items: center;
       position: relative;
       z-index: 10;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
     }
     .scan-back-btn {
       width: 44px; height: 44px;
@@ -625,23 +624,22 @@
       border: none; cursor: pointer;
     }
     .scan-title {
-      flex: 1;
-      text-align: center;
-      color: white;
-      font-size: 18px;
-      font-weight: 600;
-      padding-right: 44px; /* ดันให้อยู่กึ่งกลางเป๊ะ */
+      flex: 1; text-align: center; color: white;
+      font-size: 18px; font-weight: 600; padding-right: 44px;
     }
 
-    /* แถบเมนู Toggle (สแกน QR / ของฉัน) */
+    /* แท็บสลับ (สแกน / ของฉัน) */
     .scan-tabs-container {
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-      z-index: 10;
+      position: absolute;
+      top: calc(env(safe-area-inset-top) + 85px); /* ขยับลงมาให้อยู่ใต้ Header */
+      left: 0; right: 0;
+      display: flex; justify-content: center;
+      z-index: 20; /* ลอยอยู่เหนือกล้อง */
     }
     .scan-tabs {
-      background: #303790;
+      background: rgba(48, 55, 144, 0.6); /* สีน้ำเงินโปร่งแสง */
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       border-radius: 30px;
       display: flex;
       padding: 4px;
@@ -650,29 +648,18 @@
       border: 1px solid rgba(255,255,255,0.2);
     }
     .scan-tab {
-      flex: 1;
-      text-align: center;
-      padding: 10px 0;
-      border-radius: 26px;
-      color: #a5a8d4;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s;
+      flex: 1; text-align: center; padding: 10px 0;
+      border-radius: 26px; color: #a5a8d4;
+      font-size: 14px; font-weight: 500; cursor: pointer;
     }
-    .scan-tab.active {
-      background: #ffffff;
-      color: #303790;
-    }
+    .scan-tab.active { background: #ffffff; color: #303790; }
 
-    /* พื้นที่แสดงกล้อง */
+    /* โซนกล้อง */
     .scan-camera-area {
       flex: 1;
       position: relative;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      display: flex; justify-content: center; align-items: center;
     }
     #scanVideo {
       width: 100%; height: 100%;
@@ -682,37 +669,44 @@
       z-index: 1;
     }
 
-    /* กรอบสแกน (มุมขาว 4 มุม) */
-    .scan-frame-overlay {
-      position: relative;
-      width: 65vw;
-      height: 65vw;
-      z-index: 2;
-    }
-    .scan-corner-white {
+    /* เลเยอร์สีเทาทึบ (เจาะรูตรงกลาง) */
+    .scan-overlay-mask {
       position: absolute;
-      width: 40px;
-      height: 40px;
-      border: 4px solid #fff;
-      border-radius: 4px;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6); /* สีดำโปร่งแสง */
+      z-index: 2;
+      display: flex; justify-content: center; align-items: center;
     }
+
+    /* กรอบเจาะรู */
+    .scan-frame-cutout {
+      width: 65vw; height: 65vw;
+      border-radius: 20px;
+      box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.6); /* สร้างเงาทึบรอบๆ เพื่อเจาะรู */
+      position: relative;
+      background: transparent;
+    }
+
+    /* มุมขาว 4 มุม */
+    .scan-corner-white { position: absolute; width: 40px; height: 40px; border: 4px solid #fff; border-radius: 4px; }
     .corner-tl { top: 0; left: 0; border-right: none; border-bottom: none; }
     .corner-tr { top: 0; right: 0; border-left: none; border-bottom: none; }
     .corner-bl { bottom: 0; left: 0; border-right: none; border-top: none; }
     .corner-br { bottom: 0; right: 0; border-left: none; border-top: none; }
 
-    /* ข้อความด้านล่าง */
+    /* ข้อความล่าง */
     .scan-bottom-text {
-      text-align: center;
-      color: white;
-      padding: 20px;
-      z-index: 10;
+      position: absolute;
+      bottom: calc(env(safe-area-inset-bottom) + 30px);
+      left: 0; right: 0;
+      text-align: center; color: white;
+      z-index: 20; /* ลอยเหนือกล้อง */
     }
     .scan-bottom-text h3 { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
-    .scan-bottom-text p { font-size: 13px; color: #aaa; }
+    .scan-bottom-text p { font-size: 13px; color: #ccc; }
 
     /* =========================================
-       🌟 หน้า "QR Code ของฉัน" (แบบที่ 2)
+       🌟 หน้า "QR Code ของฉัน"
        ========================================= */
     .my-qr-page {
       background: #ffffff;
@@ -723,76 +717,26 @@
       padding: 20px;
       border-top-left-radius: 20px;
       border-top-right-radius: 20px;
-      margin-top: -20px; /* ให้ขอบมนทับ Header */
       z-index: 5;
       position: relative;
       overflow-y: auto;
+      margin-top: -20px; /* ให้ขอบขาวทับสีน้ำเงินนิดนึง */
     }
-    .my-qr-title {
-      color: #303790;
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 20px;
-    }
-    .my-qr-subtitle {
-      color: #888;
-      font-size: 14px;
-      margin-top: 5px;
-      margin-bottom: 30px;
-    }
+    .my-qr-title { color: #303790; font-size: 22px; font-weight: 700; margin-top: 20px; font-family: inherit; }
+    .my-qr-subtitle { color: #888; font-size: 14px; margin-top: 5px; margin-bottom: 30px; }
     .my-qr-image {
-      width: 200px;
-      height: 200px;
-      background: #e2e8f0;
-      border-radius: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 50px;
-      color: #94a3b8;
-      margin-bottom: 20px;
-      filter: blur(2px); /* ให้ดูเบลอๆ เหมือนยังไม่สร้าง */
-      position: relative;
-    }
-    .my-qr-image::after {
-      content: "QR";
-      position: absolute;
-      font-size: 24px;
-      font-weight: bold;
-      color: #303790;
-      filter: blur(0);
-    }
-    .my-qr-list {
-      color: #303790;
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: auto;
-    }
-    .my-qr-btn {
-      width: 100%;
-      max-width: 340px;
-      background: #303790;
-      color: white;
-      border: none;
-      padding: 15px;
-      border-radius: 30px;
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      cursor: pointer;
-    }
-
-    /* ปุ่ม Chat FAB ในหน้าสแกน */
-    .scan-chat-fab {
-      position: absolute;
-      right: 16px;
-      bottom: 30px;
-      width: 50px; height: 50px;
-      background: white;
-      border-radius: 50%;
+      width: 200px; height: 200px; background: #e2e8f0; border-radius: 12px;
       display: flex; justify-content: center; align-items: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-      z-index: 20;
+      font-size: 50px; color: #94a3b8; margin-bottom: 20px;
+      filter: blur(2px); position: relative;
+    }
+    .my-qr-image::after { content: "QR"; position: absolute; font-size: 24px; font-weight: bold; color: #303790; filter: blur(0); }
+    .my-qr-list { color: #303790; font-size: 16px; font-weight: 600; margin-bottom: auto; }
+    .my-qr-btn {
+      width: 100%; max-width: 340px; background: #303790; color: white;
+      border: none; padding: 15px; border-radius: 30px; font-size: 16px; 
+      font-weight: 600; margin-bottom: 20px; cursor: pointer;
+      font-family: inherit; /* บังคับฟอนต์ไม่มีหัว */
     }
   </style>
 </head>
@@ -987,38 +931,43 @@
       </div>
     
     </div>
-        <!-- =========================================
-         🌟 หน้า "สแกน QR Code"
+            <!-- =========================================
+         🌟 หน้า "สแกน QR Code" (เวอร์ชันใหม่)
          ========================================= -->
     <div id="page-scan" class="scan-page">
       
-      <!-- Header -->
+      <!-- Header (สีน้ำเงิน) -->
       <div class="scan-header">
         <button class="scan-back-btn" onclick="closeScan()"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="scan-title">QR CODE</div>
       </div>
 
-      <!-- แท็บสลับ -->
-      <div class="scan-tabs-container">
-        <div class="scan-tabs">
-          <div class="scan-tab active" id="tab-scan" onclick="switchScanMode('scan')">สแกน QR</div>
-          <div class="scan-tab" id="tab-myqr" onclick="switchScanMode('myqr')">QR Code ของฉัน</div>
-        </div>
-      </div>
-
       <!-- โหมดที่ 1: สแกน (เปิดกล้อง) -->
-      <div id="mode-scan-content" style="flex:1; display:flex; flex-direction:column;">
+      <div id="mode-scan-content" style="flex:1; display:flex; flex-direction:column; position:relative;">
+        
+        <!-- 1. กล้อง (ชั้นล่างสุด) -->
         <div class="scan-camera-area">
           <video id="scanVideo" autoplay playsinline muted></video>
-          
-          <div class="scan-frame-overlay">
-            <div class="scan-corner-white corner-tl"></div>
-            <div class="scan-corner-white corner-tr"></div>
-            <div class="scan-corner-white corner-bl"></div>
-            <div class="scan-corner-white corner-br"></div>
+          <!-- 2. เลเยอร์สีเทาทึบเจาะรู -->
+          <div class="scan-overlay-mask">
+            <div class="scan-frame-cutout">
+              <div class="scan-corner-white corner-tl"></div>
+              <div class="scan-corner-white corner-tr"></div>
+              <div class="scan-corner-white corner-bl"></div>
+              <div class="scan-corner-white corner-br"></div>
+            </div>
           </div>
         </div>
-        
+
+        <!-- 3. แท็บสลับ (ลอยอยู่เหนือกล้อง) -->
+        <div class="scan-tabs-container">
+          <div class="scan-tabs">
+            <div class="scan-tab active" id="tab-scan" onclick="switchScanMode('scan')">สแกน QR</div>
+            <div class="scan-tab" id="tab-myqr" onclick="switchScanMode('myqr')">QR Code ของฉัน</div>
+          </div>
+        </div>
+
+        <!-- 4. ข้อความล่าง (ลอยอยู่เหนือกล้อง) -->
         <div class="scan-bottom-text">
           <h3>สแกน QR</h3>
           <p>วาง QR Code ให้อยู่ในพื้นที่กำหนด</p>
@@ -1029,20 +978,11 @@
       <div id="mode-myqr-content" class="my-qr-page" style="display:none;">
         <div class="my-qr-title">แชร์ข้อมูล</div>
         <div class="my-qr-subtitle">สร้าง QR Code เพื่อแชร์ข้อมูล</div>
-        
-        <div class="my-qr-image">
-          <i class="fa-solid fa-qrcode" style="opacity:0;"></i>
-        </div>
-        
+        <div class="my-qr-image"><i class="fa-solid fa-qrcode" style="opacity:0;"></i></div>
         <div class="my-qr-list">รายการข้อมูลที่แชร์ (0/9)</div>
-        
         <button class="my-qr-btn">สร้าง QR Code</button>
       </div>
 
-      <!-- ปุ่มแชท -->
-      <div class="scan-chat-fab">
-        <i class="fa-regular fa-comment-dots" style="color:#303790; font-size:22px;"></i>
-      </div>
     </div>
           <!-- =========================================
            🌟 หน้า "ตั้งค่า" (Settings)
@@ -1671,47 +1611,43 @@
         // ==========================================
     // 🌟 ระบบหน้าสแกน (Scan Page)
     // ==========================================
-    let currentStream = null;
+        let currentStream = null;
 
     function openScan() {
       document.getElementById('page-scan').classList.add('active');
-      switchScanMode('scan'); // เริ่มที่โหมดสแกน
+      switchScanMode('scan');
     }
 
     function closeScan() {
       document.getElementById('page-scan').classList.remove('active');
-      stopCamera(); // ปิดกล้องเมื่อออก
+      stopCamera();
     }
 
     function switchScanMode(mode) {
-      // จัดการแท็บ
+      // 1. จัดการแท็บ
       document.getElementById('tab-scan').classList.remove('active');
       document.getElementById('tab-myqr').classList.remove('active');
       
-      document.getElementById('mode-scan-content').style.display = 'none';
-      document.getElementById('mode-myqr-content').style.display = 'none';
-
       if (mode === 'scan') {
         document.getElementById('tab-scan').classList.add('active');
         document.getElementById('mode-scan-content').style.display = 'flex';
-        startCamera(); // เปิดกล้อง
+        document.getElementById('mode-myqr-content').style.display = 'none';
+        startCamera();
       } else {
         document.getElementById('tab-myqr').classList.add('active');
+        document.getElementById('mode-scan-content').style.display = 'none';
         document.getElementById('mode-myqr-content').style.display = 'flex';
-        stopCamera(); // ปิดกล้อง
+        stopCamera();
       }
     }
 
     async function startCamera() {
       const video = document.getElementById('scanVideo');
-      
-      // ถ้ากล้องเปิดอยู่แล้ว ไม่ต้องเปิดใหม่
       if (currentStream) return;
-
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           currentStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "environment" }, // กล้องหลัง
+            video: { facingMode: "environment" },
             audio: false
           });
           video.srcObject = currentStream;
