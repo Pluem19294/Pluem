@@ -1558,6 +1558,157 @@
     function flipExpandedCard() {
       document.getElementById('expandedCard').classList.toggle('is-flipped');
     }
+        /* ===== ระบบซูมนิ้ว (Pinch to Zoom) ===== */
+    const expandZoom = (function () {
+      const MIN_SCALE = 1, MAX_SCALE = 3;
+      const container = document.querySelector('#expandModal .expand-card-container');
+      const modal = document.getElementById('expandModal');
+      const layer = document.getElementById('expandZoomLayer');
+      const card = document.getElementById('expandedCard');
+
+      let s = 1, dx = 0, dy = 0;
+      const pts = new Map();
+      let downInfo = null, pinch = null;
+      let animTimer = null;
+
+      const clampScale = v => Math.min(MAX_SCALE, Math.max(MIN_SCALE, v));
+
+      function toOffset(x, y) {
+        const r = container.getBoundingClientRect();
+        return { x: x - (r.left + r.width / 2), y: y - (r.top + r.height / 2) };
+      }
+
+      const OVERSHOOT_X = 24;
+      function limits() {
+        const r = container.getBoundingClientRect();
+        const overshootY = 100;
+        return {
+          x: Math.max(0, (s * card.offsetHeight - r.width) / 2) + OVERSHOOT_X,
+          y: Math.max(0, (s * card.offsetWidth - r.height) / 2) + overshootY,
+          yUp: Math.max(0, (s * card.offsetWidth - r.height) / 2) + overshootY + r.height / 3
+        };
+      }
+
+      function render() {
+        const zoomed = s > 1.01;
+        layer.style.transform = (s === 1 && dx === 0 && dy === 0) ? '' : `translate(${dx}px, ${dy}px) scale(${s})`;
+        layer.classList.toggle('is-zoomed', zoomed);
+      }
+
+      function apply(animate) {
+        if (s <= 1.001) { s = 1; dx = 0; dy = 0; }
+        const l = limits();
+        dx = Math.max(-l.x, Math.min(l.x, dx));
+        dy = Math.max(-l.yUp, Math.min(l.y, dy));
+        clearTimeout(animTimer);
+        if (animate) {
+          layer.classList.add('is-animating');
+          animTimer = setTimeout(() => layer.classList.remove('is-animating'), 320);
+        } else {
+          layer.classList.remove('is-animating');
+        }
+        render();
+      }
+
+      function reset(animate) {
+        pts.clear(); pinch = null; downInfo = null;
+        s = 1; dx = 0; dy = 0;
+        if (animate) {
+          layer.classList.add('is-animating');
+          clearTimeout(animTimer);
+          animTimer = setTimeout(() => layer.classList.remove('is-animating'), 320);
+        } else {
+          layer.classList.remove('is-animating');
+        }
+        render();
+      }
+
+      function pinchPoints() {
+        const [a, b] = [...pts.values()];
+        return {
+          dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          mid: toOffset((a.x + b.x) / 2, (a.y + b.y) / 2)
+        };
+      }
+
+      layer.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        try { layer.setPointerCapture(e.pointerId); } catch (_) {}
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        layer.classList.remove('is-animating');
+        if (pts.size === 1) {
+          downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), dx, dy, moved: false, onCard: !!e.target.closest('#expandedCard') };
+        } else if (pts.size === 2) {
+          const pp = pinchPoints();
+          pinch = { dist: pp.dist, scale: s, mid: pp.mid, dx, dy };
+          if (downInfo) downInfo.moved = true;
+        }
+      });
+
+      layer.addEventListener('pointermove', e => {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pts.size >= 2 && pinch) {
+          const pp = pinchPoints();
+          const ns = clampScale(pinch.scale * pp.dist / pinch.dist);
+          const r0x = (pinch.mid.x - pinch.dx) / pinch.scale;
+          const r0y = (pinch.mid.y - pinch.dy) / pinch.scale;
+          s = ns;
+          dx = pp.mid.x - ns * r0x;
+          dy = pp.mid.y - ns * r0y;
+          apply(false);
+        } else if (downInfo) {
+          const mx = e.clientX - downInfo.x, my = e.clientY - downInfo.y;
+          if (!downInfo.moved && Math.hypot(mx, my) > 8) downInfo.moved = true;
+          if (downInfo.moved && s > 1) {
+            dx = downInfo.dx + mx;
+            dy = downInfo.dy + my;
+            apply(false);
+          }
+        }
+      });
+
+      function endPointer(e) {
+        if (!pts.has(e.pointerId)) return;
+        pts.delete(e.pointerId);
+
+        if (pinch && pts.size < 2) {
+          pinch = null;
+          if (s < 1.05) s = 1;
+          if (pts.size === 1) {
+            const p = [...pts.values()][0];
+            downInfo = { x: p.x, y: p.y, t: 0, dx, dy, moved: true, onCard: false };
+          }
+          apply(s === 1);
+        }
+
+        if (pts.size === 0) {
+          const info = downInfo;
+          downInfo = null;
+          if (e.type === 'pointerup' && info && !info.moved && info.onCard && performance.now() - info.t < 500) {
+            flipExpandedCard(); // แตะเพื่อพลิกบัตร
+          }
+        }
+      }
+      layer.addEventListener('pointerup', endPointer);
+      layer.addEventListener('pointercancel', endPointer);
+
+      layer.addEventListener('wheel', e => {
+        e.preventDefault();
+        const ns = clampScale(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)));
+        if (ns === s) return;
+        const p = toOffset(e.clientX, e.clientY);
+        dx = p.x - ns * (p.x - dx) / s;
+        dy = p.y - ns * (p.y - dy) / s;
+        s = ns;
+        apply(false);
+      }, { passive: false });
+
+      return { reset };
+    })();
+
+    function expandZoomReset(animate) { expandZoom.reset(!!animate); }
 
     function handleImageUpload(event, type) {
       const file = event.target.files[0];
