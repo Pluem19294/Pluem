@@ -979,6 +979,83 @@
       font-size: 12px;
       color: #888;
     }
+        /* =========================================
+       🌟 สไตล์สำหรับหน้า "ประวัติ" (History)
+       ========================================= */
+    .history-header {
+      padding: calc(env(safe-area-inset-top) + 20px) 20px 15px 20px;
+      text-align: center;
+      background: #f4f5f9;
+    }
+    .history-header h1 {
+      color: #1a1c8f;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .history-content {
+      padding: 0 16px 100px 16px; 
+    }
+
+    .history-date-group {
+      margin-bottom: 20px;
+    }
+
+    .history-date-title {
+      color: #303790;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .history-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-title-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-title-box img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .history-title-box h3 {
+      font-size: 15px;
+      color: #222;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      color: #22c55e;
+      font-weight: 500;
+    }
+
+    .history-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+    }
+
   </style>
 </head>
 <body>
@@ -1375,6 +1452,93 @@
               <h3>ใบอนุญาตอาวุธปืน แบบ ป.3</h3>
               <p>รายการใบอนุญาตให้ซื้ออาวุธปืน (แบบ ป.3)</p>
             </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+        <!-- =========================================
+         🌟 หน้า "ประวัติ" (History)
+         ========================================= -->
+    <div id="page-history" class="app-page">
+      <div class="history-header">
+        <h1>ประวัติการทำรายการ</h1>
+      </div>
+      
+      <div class="history-content">
+        
+        <!-- วันที่ 1 -->
+        <div class="history-date-group">
+          <div class="history-date-title">5 กรกฎาคม พ.ศ. 2569</div>
+          
+          <div class="history-card">
+            <div class="history-card-top">
+              <div class="history-title-box">
+                <i class="fa-regular fa-image" style="color: #1e88e5; font-size: 20px;"></i>
+                <h3>ยืนยันตัวตน</h3>
+              </div>
+              <div class="status-badge">ยินยอม</div>
+            </div>
+            <div class="history-desc">ระบบบริหารจัดการบัญชีผู้ใช้ มีการร้องขอให้ท่านยืนยันตัวตน</div>
+          </div>
+        </div>
+
+        <!-- วันที่ 2 -->
+        <div class="history-date-group">
+          <div class="history-date-title">29 ตุลาคม พ.ศ. 2568</div>
+          
+          <div class="history-card">
+            <div class="history-card-top">
+              <div class="history-title-box">
+                <img src="https://upload.wikimedia.org/wikipedia/th/thumb/6/64/Khon_Kaen_University_Logo.svg/200px-Khon_Kaen_University_Logo.svg.png" alt="KKU">
+                <h3>ยืนยันตัวตน</h3>
+              </div>
+              <div class="status-badge">ยินยอม</div>
+            </div>
+            <div class="history-desc">KKU-ID-Hub มีการร้องขอให้ท่านยืนยันตัวตน</div>
+          </div>
+        </div>
+
+        <!-- วันที่ 3 -->
+        <div class="history-date-group">
+          <div class="history-date-title">28 ตุลาคม พ.ศ. 2568</div>
+          
+          <div class="history-card">
+            <div class="history-card-top">
+              <div class="history-title-box">
+                <i class="fa-regular fa-image" style="color: #1e88e5; font-size: 20px;"></i>
+                <h3>ยืนยันตัวตน</h3>
+              </div>
+              <div class="status-badge">ยินยอม</div>
+            </div>
+            <div class="history-desc">ระบบการคัดเลือกกลางบุคคลเข้าศึกษาในสถาบันอุดมศึกษา มีการร้องขอให้ท่านยืนยันตัวตน</div>
+          </div>
+
+          <div class="history-card">
+            <div class="history-card-top">
+              <div class="history-title-box">
+                <i class="fa-regular fa-image" style="color: #1e88e5; font-size: 20px;"></i>
+                <h3>ยืนยันตัวตน</h3>
+              </div>
+              <div class="status-badge">ยินยอม</div>
+            </div>
+            <div class="history-desc">ระบบการคัดเลือกกลางบุคคลเข้าศึกษาในสถาบันอุดมศึกษา มีการร้องขอให้ท่านยืนยันตัวตน</div>
+          </div>
+        </div>
+
+        <!-- วันที่ 4 -->
+        <div class="history-date-group">
+          <div class="history-date-title">20 ตุลาคม พ.ศ. 2568</div>
+          
+          <div class="history-card">
+            <div class="history-card-top">
+              <div class="history-title-box">
+                <i class="fa-solid fa-globe" style="color: #1e88e5; font-size: 20px;"></i>
+                <h3>ยืนยันตัวตน</h3>
+              </div>
+              <div class="status-badge">ยินยอม</div>
+            </div>
+            <div class="history-desc">เป๋าตัง มีการร้องขอให้ท่านยืนยันตัวตน</div>
           </div>
         </div>
 
