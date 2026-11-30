@@ -440,6 +440,20 @@
     .expand-card-back { transform: rotateY(180deg); }
 
     .expand-card-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* ===== ชั้นซูม/เลื่อนดูบัตร (ทำงานแยกจากการหมุนบัตร) ===== */
+    .expand-zoom-layer {
+      position: absolute;
+      inset: 0;
+      display: flex; justify-content: center; align-items: center;
+      transform-origin: 50% 50%;
+      touch-action: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .expand-zoom-layer.is-animating { transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .expand-zoom-layer.is-zoomed { cursor: grab; }
+    .expand-zoom-layer.is-zoomed:active { cursor: grabbing; }
+    .expand-zoom-layer img { pointer-events: none; -webkit-user-drag: none; }
 
     .reset-btn {
       position: absolute; bottom: 15px; right: 15px;
@@ -615,8 +629,6 @@
       position: relative;
       z-index: 10;
       /* 👈 เติม 2 บรรทัดนี้ต่อท้าย */
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
     }
     .scan-back-btn {
       width: 44px; height: 44px;
@@ -1172,17 +1184,19 @@
       </div>
     </div>
 
-    <div class="expand-card-container">
-      <div class="expand-card-inner" id="expandedCard" onclick="flipExpandedCard()">
-        <div class="expand-card-front">
-          <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg">
-        </div>
-        <div class="expand-card-back">
-          <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg">
+        <div class="expand-card-container">
+      <!-- 👇 เพิ่ม div ตัวนี้เข้าไป -->
+      <div class="expand-zoom-layer" id="expandZoomLayer">
+        <div class="expand-card-inner" id="expandedCard">
+          <div class="expand-card-front">
+            <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
+          </div>
+          <div class="expand-card-back">
+            <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg" draggable="false">
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
   <script>
     (function setupAppSwitcherPrivacy() {
