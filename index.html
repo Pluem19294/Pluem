@@ -752,6 +752,141 @@
       font-weight: 600; margin-bottom: 20px; cursor: pointer;
       font-family: inherit;
     }
+        /* =========================================
+       🌟 สไตล์สำหรับหน้า "ข้อมูลบัตร" (ID Info)
+       ========================================= */
+    .id-info-page {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #f4f5f9;
+      z-index: 600; /* ทับหน้าอื่นๆ แต่ไม่ทับ Modal ซูมบัตร */
+      flex-direction: column;
+    }
+    .id-info-page.active { display: flex !important; }
+
+    /* Header */
+    .id-info-header {
+      background: #303790;
+      padding: calc(env(safe-area-inset-top) + 15px) 20px 20px 20px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    .id-info-back-btn {
+      width: 44px; height: 44px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 50%;
+      display: flex; justify-content: center; align-items: center;
+      color: white; font-size: 20px;
+      border: none; cursor: pointer;
+    }
+    .id-info-title {
+      flex: 1; text-align: center; color: white;
+      font-size: 18px; font-weight: 600; padding-right: 44px;
+    }
+
+    /* เนื้อหา */
+    .id-info-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .id-info-content::-webkit-scrollbar { display: none; }
+
+    /* รูปภาพ */
+    .id-info-photo {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      object-fit: cover;
+    }
+
+    /* ข้อความหัวข้อ */
+    .id-info-section-title {
+      color: #303790;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .id-info-subtitle {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* เลขบัตร */
+    .id-info-number-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .id-info-number-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 5px;
+    }
+    .id-info-number {
+      font-size: 22px;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 1px;
+    }
+
+    /* กล่องข้อมูล */
+    .id-info-data-box {
+      background: #eef1f7;
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      margin-bottom: 20px;
+    }
+    .id-info-name {
+      color: #303790;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+    .id-info-name-en {
+      color: #555;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .id-info-row {
+      margin-bottom: 15px;
+    }
+    .id-info-row:last-child {
+      margin-bottom: 0;
+    }
+    .id-info-row-label {
+      color: #333;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .id-info-row-value {
+      color: #444;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    /* จัดเรียงวันออก/หมดอายุ */
+    .id-info-row-double {
+      display: flex;
+      justify-content: space-between;
+    }
   </style>
 </head>
 <body>
@@ -955,6 +1090,61 @@
         <button class="scan-back-btn" onclick="closeScan()"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="scan-title">QR CODE</div>
       </div>
+          <!-- =========================================
+         🌟 หน้า "ข้อมูลบัตร" (ID Info)
+         ========================================= -->
+    <div id="page-id-info" class="id-info-page">
+      
+      <!-- Header -->
+      <div class="id-info-header">
+        <button class="id-info-back-btn" onclick="closeIdInfo()"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="id-info-title">ข้อมูลบัตร</div>
+      </div>
+
+      <!-- เนื้อหา -->
+      <div class="id-info-content">
+        
+        <div class="id-info-section-title">รูปหน้าบัตร</div>
+        <div class="id-info-subtitle">รูปหน้าบัตรประจำตัวประชาชน</div>
+
+        <!-- รูปบัตร (ดึงจาก idFrontImg หรือใส่ลิงก์ตรงๆ) -->
+        <img src="" alt="ID Card Photo" class="id-info-photo" id="idInfoPhoto">
+
+        <div class="id-info-number-box">
+          <div class="id-info-number-label">เลขประจำตัวประชาชน</div>
+          <!-- 👇 ใส่เลขบัตรของคุณตรงนี้ -->
+          <div class="id-info-number">1-5099-66645-48-2</div> 
+        </div>
+
+        <div class="id-info-data-box">
+          <!-- 👇 ใส่ชื่อของคุณตรงนี้ -->
+          <div class="id-info-name">นาย ปุญญพัฒน์ สนธิอาชา</div>
+          <div class="id-info-name-en">Mr. Punyapat Sonethiarchar</div>
+
+          <div class="id-info-row">
+            <div class="id-info-row-label">ที่อยู่</div>
+            <div class="id-info-row-value">199/407 หมู่ที่ 4 ต.หนองหอย อ.เมืองเชียงใหม่ จ.เชียงใหม่</div>
+          </div>
+
+          <div class="id-info-row">
+            <div class="id-info-row-label">เกิดวันที่</div>
+            <div class="id-info-row-value">9 พ.ค. 2551</div>
+          </div>
+
+          <div class="id-info-row id-info-row-double">
+            <div>
+              <div class="id-info-row-label">วันออกบัตร</div>
+              <div class="id-info-row-value">5 ม.ค. 2569</div>
+            </div>
+            <div>
+              <div class="id-info-row-label">วันที่หมดอายุ</div>
+              <div class="id-info-row-value">8 พ.ค. 2577</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
 
       <!-- โหมดที่ 1: สแกน -->
       <div id="mode-scan-content" style="flex:1; display:flex; flex-direction:column; position:relative;">
@@ -1420,9 +1610,25 @@
         showPinModal(event);
         return;
       }
-      if (action === 'info') alert('ดูข้อมูลบัตร');
+      if (action === 'info') openIdInfo(); // 👈 เปลี่ยนบรรทัดนี้
       else if (action === 'expand') expandCard();
       else if (action === 'flip') flipCard();
+    }
+        // ==========================================
+    // 🌟 ระบบหน้าข้อมูลบัตร
+    // ==========================================
+    function openIdInfo() {
+      document.getElementById('page-id-info').classList.add('active');
+      
+      // ดึงรูปจากบัตรด้านหน้ามาแสดงในหน้านี้
+      const frontImgSrc = document.getElementById('idFrontImg').src;
+      if (frontImgSrc && frontImgSrc !== window.location.href) {
+        document.getElementById('idInfoPhoto').src = frontImgSrc;
+      }
+    }
+
+    function closeIdInfo() {
+      document.getElementById('page-id-info').classList.remove('active');
     }
 
     function setSlotImage(type, url) {
