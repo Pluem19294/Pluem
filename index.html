@@ -134,9 +134,17 @@
     .header-icons i:active { background: rgba(0, 0, 0, 0.4); }
 
     .online-badge {
-      background: #22c55e; color: white; font-size: 9px; font-weight: 600;
-      padding: 2px 6px; border-radius: 4px; margin-left: 2px;
-      display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+      background: #22c55e; 
+      color: white; 
+      font-size: 9px; 
+      font-weight: 600;
+      padding: 2px 8px; /* 👈 เพิ่มระยะห่างซ้ายขวาให้ดูเป็นแคปซูล */
+      border-radius: 50px; /* 👈 ปรับค่านี้ให้สูงๆ (เช่น 50px) มันจะกลายเป็นวงรี/วงกลมมน */
+      margin-left: 2px;
+      display: inline-flex; 
+      align-items: center; 
+      gap: 4px; 
+      vertical-align: middle;
       letter-spacing: 0.5px;
     }
     .online-dot { width: 4px; height: 4px; background: white; border-radius: 50%; }
@@ -887,6 +895,90 @@
       display: flex;
       justify-content: space-between;
     }
+        /* =========================================
+       🌟 สไตล์สำหรับหน้า "เอกสาร" (Documents)
+       ========================================= */
+    .documents-header {
+      padding: calc(env(safe-area-inset-top) + 20px) 20px 15px 20px;
+      text-align: center;
+      background: #f4f5f9;
+    }
+    .documents-header h1 {
+      color: #1a1c8f;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .documents-content {
+      padding: 0 16px 100px 16px; /* เว้นให้ bottom nav */
+    }
+
+    .documents-subtitle {
+      font-size: 14px;
+      color: #1a1c8f;
+      font-weight: 600;
+      margin-bottom: 2px;
+      padding-left: 4px;
+    }
+    .documents-desc {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    .document-group {
+      background: #ffffff;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+
+    .document-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .document-item:last-child {
+      border-bottom: none;
+    }
+    .document-item:active {
+      background: #f9f9f9;
+    }
+
+    .doc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 16px;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    /* สีพื้นหลังไอคอน */
+    .doc-icon-blue { background: #e3f2fd; color: #1e88e5; }
+    .doc-icon-green { background: #e8f5e9; color: #4caf50; }
+    .doc-icon-red { background: #ffebee; color: #e53935; }
+    .doc-icon-purple { background: #ede7f6; color: #5e35b1; }
+
+    .doc-text {
+      flex: 1;
+    }
+    .doc-text h3 {
+      font-size: 15px;
+      color: #222;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .doc-text p {
+      font-size: 12px;
+      color: #888;
+    }
   </style>
 </head>
 <body>
@@ -1198,6 +1290,97 @@
 
       </div>
     </div>
+    <!-- =========================================
+         🌟 หน้า "เอกสาร" (Documents)
+         ========================================= -->
+    <div id="page-documents" class="app-page">
+      <div class="documents-header">
+        <h1>เอกสาร</h1>
+      </div>
+      
+      <div class="documents-content">
+        <div class="documents-subtitle">รวมเอกสารที่เกี่ยวข้อง</div>
+        <div class="documents-desc">แสดงรายการเอกสารทั้งหมด</div>
+
+        <!-- กลุ่มที่ 1: บัตรประชาชน -->
+        <div class="document-group">
+          <div class="document-item">
+            <div class="doc-icon doc-icon-blue"><i class="fa-solid fa-id-card"></i></div>
+            <div class="doc-text">
+              <h3>บัตรประจำตัวประชาชน</h3>
+              <p>บัตรประจำตัวประชาชน</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- กลุ่มที่ 2: ทะเบียนราษฎร -->
+        <div class="document-group">
+          <div class="document-item">
+            <div class="doc-icon doc-icon-green"><i class="fa-solid fa-house"></i></div>
+            <div class="doc-text">
+              <h3>ทะเบียนบ้าน</h3>
+              <p>ข้อมูลทะเบียนบ้าน</p>
+            </div>
+          </div>
+          <div class="document-item">
+            <div class="doc-icon doc-icon-green"><i class="fa-solid fa-baby"></i></div>
+            <div class="doc-text">
+              <h3>สูติบัตร</h3>
+              <p>ข้อมูลการเกิด สถานที่เกิด บิดา มารดา</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- กลุ่มที่ 3: ทะเบียนครอบครัว -->
+        <div class="document-group">
+          <div class="document-item">
+            <div class="doc-icon doc-icon-red"><i class="fa-solid fa-heart"></i></div>
+            <div class="doc-text">
+              <h3>ทะเบียนสมรส</h3>
+              <p>ทะเบียนการสมรส</p>
+            </div>
+          </div>
+          <div class="document-item">
+            <div class="doc-icon doc-icon-red"><i class="fa-solid fa-heart-crack"></i></div>
+            <div class="doc-text">
+              <h3>ทะเบียนหย่า</h3>
+              <p>ทะเบียนการหย่า</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- กลุ่มที่ 4: อื่นๆ -->
+        <div class="document-group">
+          <div class="document-item">
+            <div class="doc-icon doc-icon-purple"><i class="fa-solid fa-wheelchair"></i></div>
+            <div class="doc-text">
+              <h3>บัตรประจำตัวคนพิการ</h3>
+              <p>บัตรประจำตัวคนพิการ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- กลุ่มที่ 5: ใบอนุญาต (ที่เห็นในภาพที่ 2) -->
+        <div class="document-group">
+          <div class="document-item">
+            <div class="doc-icon doc-icon-blue"><i class="fa-solid fa-file-contract"></i></div>
+            <div class="doc-text">
+              <h3>ใบอนุญาตอาวุธปืน แบบ ป.4</h3>
+              <p>รายการใบอนุญาตให้มีและใช้อาวุธปืน (แบบ ป.4)</p>
+            </div>
+          </div>
+          <div class="document-item">
+            <div class="doc-icon doc-icon-blue"><i class="fa-solid fa-file-contract"></i></div>
+            <div class="doc-text">
+              <h3>ใบอนุญาตอาวุธปืน แบบ ป.3</h3>
+              <p>รายการใบอนุญาตให้ซื้ออาวุธปืน (แบบ ป.3)</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
           <!-- =========================================
            🌟 หน้า "ตั้งค่า" (Settings)
            ========================================= -->
@@ -1617,19 +1800,31 @@
         // ==========================================
     // 🌟 ระบบหน้าข้อมูลบัตร
     // ==========================================
-    function openIdInfo() {
+        function openIdInfo() {
       console.log("เปิดหน้าข้อมูลบัตร");
       document.getElementById('page-id-info').classList.add('active');
       
-      // ดึงรูปจากบัตรด้านหน้ามาแสดงในหน้านี้
-      const frontImgSrc = document.getElementById('idFrontImg').src;
-      if (frontImgSrc && frontImgSrc !== window.location.href) {
-        document.getElementById('idInfoPhoto').src = frontImgSrc;
+      // 👇 ดึงรูปจาก avatarImg (รูปโปรไฟล์) แทน idFrontImg
+      const avatarImg = document.getElementById('avatarImg');
+      const bgImage = avatarImg.style.backgroundImage;
+      
+      if (bgImage && bgImage !== 'none') {
+        // แปลงจาก background-image: url("...") ให้เป็นลิงก์ปกติ
+        const url = bgImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+        document.getElementById('idInfoPhoto').src = url;
+      } else {
+        // ถ้าไม่มีรูปโปรไฟล์ ให้ใช้รูปบัตรหน้าแทน
+        const frontImgSrc = document.getElementById('idFrontImg').src;
+        if (frontImgSrc && frontImgSrc !== window.location.href) {
+          document.getElementById('idInfoPhoto').src = frontImgSrc;
+        }
       }
     }
 
-    function closeIdInfo() {
+        function closeIdInfo() {
       document.getElementById('page-id-info').classList.remove('active');
+      // ถ้าอยากซ่อนปุ่มถังขยะตอนอยู่หน้านี้ ให้เพิ่มบรรทัดนี้
+      document.querySelector('.reset-btn').style.opacity = '1'; 
     }
 
     function setSlotImage(type, url) {
