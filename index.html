@@ -133,21 +133,21 @@
     }
     .header-icons i:active { background: rgba(0, 0, 0, 0.4); }
 
-      .online-badge {
+    .online-badge {
       background: #22c55e; 
       color: white; 
-      font-size: 8px; /* 👈 ลดขนาดตัวอักษรลง */
+      font-size: 8px; 
       font-weight: 600;
-      padding: 2px 6px; /* 👈 ลดระยะห่าง */
-      border-radius: 50px; /* ทำให้เป็นวงกลมมน */
-      margin-left: 2px;
+      padding: 2px 8px; /* 👈 ปรับระยะห่างซ้ายขวาให้พอดี */
+      border-radius: 50px; 
+      margin-left: 4px;
       display: inline-flex; 
       align-items: center; 
-      justify-content: center;
-      gap: 6px; /* 👈 ใส่ตรงนี้ เพื่อดันจุดขาวกับคำว่า ONLINE ออกจากกัน */
+      justify-content: center; /* 👈 จัดข้อความให้อยู่ตรงกลาง */
       vertical-align: middle;
       letter-spacing: 0.3px;
-      height: 16px; /* 👈 ล็อกความสูงให้พอดี */
+      height: 16px; 
+      line-height: 1; /* 👈 ช่วยให้ข้อความอยู่ตรงกลางเป๊ะ */
     }
     .online-dot { width: 4px; height: 4px; background: white; border-radius: 50%; }
 
@@ -216,10 +216,10 @@
       gap: 8px; /* 👈 ลดช่องว่างระหว่างปุ่มลง */
       width: 100%; 
     }
-        .card-action-btn {
-      background: #303790; /* 👈 สีน้ำเงินเข้ม (เหมือนพื้นหลัง) */
+    .card-action-btn {
+      background: rgba(0, 0, 0, 0.25); /* 👈 เปลี่ยนบรรทัดนี้ให้เหมือนปุ่มขวาบน */
       color: white; 
-      border: none; /* 👈 เอาเส้นขอบออก (ถ้ามี) */
+      border: none; 
       padding: 8px 16px; 
       border-radius: 20px;
       font-size: 14px; 
@@ -228,10 +228,7 @@
       display: flex; 
       align-items: center; 
       gap: 6px;
-      
-      /* 👇👇👇 จุดสำคัญที่สุด 👇👇👇 */
-      box-shadow: none !important; /* 👈 สั่งลบเงาทิ้งให้หมด */
-      
+      box-shadow: none !important; 
       transition: all 0.2s;
       font-family: inherit;
     }
@@ -1111,7 +1108,7 @@
             <div class="avatar" id="avatarImg"></div>
           </div>
           <div class="user-text">
-            <p>สวัสดี <span class="online-badge"><span class="online-dot"></span>ONLINE</span></p>
+            <p>สวัสดี <span class="online-badge">ONLINE</span></p>
             <h1>คุณ ปุญญพัฒน์ สนธิอาชา</h1>
           </div>
         </div>
