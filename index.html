@@ -114,13 +114,13 @@
     .avatar-container { position: relative; cursor: pointer; border-radius: 50%; }
     .avatar-container:active { transform: scale(0.95); }
     .avatar {
-      width: 46px; height: 46px; border-radius: 50%; background-color: #ccc;
+      width: 40px; height: 40px; border-radius: 50%; background-color: #ccc;
       background-size: cover; background-position: center; border: 2px solid rgba(255,255,255,0.3);
       background-image: url('https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80');
     }
 
-    .user-text p { font-size: 13px; color: #e2e8f0; font-weight: 400; margin-bottom: 2px; display: flex; align-items: center; gap: 6px;}
-    .user-text h1 { font-size: 17px; font-weight: 600; margin-top: 0; letter-spacing: -0.2px;}
+    .user-text p { font-size: 11px; color: #e2e8f0; font-weight: 400; margin-bottom: 2px; display: flex; align-items: center; gap: 6px;}
+    .user-text h1 { font-size: 15px; font-weight: 600; margin-top: 0; letter-spacing: -0.2px;}
 
     .header-icons { display: flex; gap: 12px; font-size: 18px; }
     .header-icons i {
@@ -133,19 +133,20 @@
     }
     .header-icons i:active { background: rgba(0, 0, 0, 0.4); }
 
-    .online-badge {
+      .online-badge {
       background: #22c55e; 
       color: white; 
-      font-size: 9px; 
+      font-size: 8px; /* 👈 ลดขนาดตัวอักษรลง */
       font-weight: 600;
-      padding: 2px 8px; /* 👈 เพิ่มระยะห่างซ้ายขวาให้ดูเป็นแคปซูล */
-      border-radius: 50px; /* 👈 ปรับค่านี้ให้สูงๆ (เช่น 50px) มันจะกลายเป็นวงรี/วงกลมมน */
+      padding: 2px 6px; /* 👈 ลดระยะห่าง */
+      border-radius: 50px; /* ทำให้เป็นวงกลมมน */
       margin-left: 2px;
       display: inline-flex; 
       align-items: center; 
-      gap: 4px; 
+      justify-content: center;
       vertical-align: middle;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
+      height: 16px; /* 👈 ล็อกความสูงให้พอดี */
     }
     .online-dot { width: 4px; height: 4px; background: white; border-radius: 50%; }
 
@@ -207,14 +208,27 @@
     .lock-icon-svg { width: 56px; height: 56px; fill: #333; margin-bottom: 12px; }
     .lock-text { font-size: 17px; font-weight: 600; color: #333; }
 
-    .card-action-bar { margin-top: 10px; display: flex; justify-content: center; gap: 12px; width: 100%; }
-
+    .card-action-bar { 
+      margin-top: 10px; 
+      display: flex; 
+      justify-content: center; 
+      gap: 8px; /* 👈 ลดช่องว่างระหว่างปุ่มลง */
+      width: 100%; 
+    }
     .card-action-btn {
-      background: #3f48a5; color: white; border: none;
-      padding: 8px 16px; border-radius: 20px;
-      font-size: 14px; font-weight: 500;
-      cursor: pointer; display: flex; align-items: center; gap: 6px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: all 0.2s;
+      background: #2b359c; /* 👈 เปลี่ยนเป็นสีน้ำเงินเข้ม (เหมือนของจริง) */
+      color: white; 
+      border: none;
+      padding: 8px 16px; 
+      border-radius: 20px;
+      font-size: 14px; 
+      font-weight: 500;
+      cursor: pointer; 
+      display: flex; 
+      align-items: center; 
+      gap: 6px;
+      box-shadow: none; /* 👈 เอาค่าเงาออกให้ดูแบนเหมือนของจริง */
+      transition: all 0.2s;
       font-family: inherit;
     }
     .card-action-btn:active { transform: scale(0.95); }
@@ -266,9 +280,18 @@
 
     .carousel-track { display: flex; gap: 12px; width: max-content; padding: 0 10%; }
 
-    .banner {
-      flex: 0 0 auto; border-radius: 12px; overflow: hidden;
-      position: relative; height: 70px; background: #e5e7eb; cursor: pointer;
+        .banner {
+      flex: 0 0 auto; 
+      border-radius: 12px; 
+      overflow: hidden;
+      position: relative; 
+      
+      /* 👇 ลบ height: 70px; ออก แล้วใส่ 2 บรรทัดนี้แทน */
+      height: auto; 
+      aspect-ratio: 2.3 / 1; /* ปรับตัวเลขนี้เพื่อกำหนดความสูง */
+
+      background: #e5e7eb; 
+      cursor: pointer;
     }
 
     .banner-bg-img {
@@ -1350,7 +1373,7 @@
 
           <div class="id-info-row">
             <div class="id-info-row-label">เกิดวันที่</div>
-            <div class="id-info-row-value">9 พ.ค. 2551</div>
+            <div class="id-info-row-value">9 พ.ค. 2549</div>
           </div>
 
           <div class="id-info-row id-info-row-double">
