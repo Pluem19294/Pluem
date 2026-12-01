@@ -216,10 +216,10 @@
       gap: 8px; /* 👈 ลดช่องว่างระหว่างปุ่มลง */
       width: 100%; 
     }
-    .card-action-btn {
-      background: #303790; /* 👈 เปลี่ยนเป็นสีน้ำเงินเข้ม (เหมือนของจริง) */
+        .card-action-btn {
+      background: #303790; /* 👈 สีน้ำเงินเข้ม (เหมือนพื้นหลัง) */
       color: white; 
-      border: none;
+      border: none; /* 👈 เอาเส้นขอบออก (ถ้ามี) */
       padding: 8px 16px; 
       border-radius: 20px;
       font-size: 14px; 
@@ -228,7 +228,10 @@
       display: flex; 
       align-items: center; 
       gap: 6px;
-      box-shadow: none; /* 👈 เอาค่าเงาออกให้ดูแบนเหมือนของจริง */
+      
+      /* 👇👇👇 จุดสำคัญที่สุด 👇👇👇 */
+      box-shadow: none !important; /* 👈 สั่งลบเงาทิ้งให้หมด */
+      
       transition: all 0.2s;
       font-family: inherit;
     }
