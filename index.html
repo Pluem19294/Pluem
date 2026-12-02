@@ -1092,6 +1092,7 @@
   <input type="file" id="uploadAnn3" accept="image/*" onchange="handleImageUpload(event, 'ann3')">
   <input type="file" id="uploadAnn4" accept="image/*" onchange="handleImageUpload(event, 'ann4')">
   <input type="file" id="uploadAnn5" accept="image/*" onchange="handleImageUpload(event, 'ann5')">
+  <input type="file" id="uploadAnn6" accept="image/*" onchange="handleImageUpload(event, 'ann6')">
 
   <input type="file" id="uploadAvatar" accept="image/*" onchange="handleImageUpload(event, 'avatar')">
   <input type="file" id="uploadIdFront" accept="image/*" onchange="handleImageUpload(event, 'front')">
@@ -1265,6 +1266,10 @@
           <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn5').click()">
             <div class="banner-placeholder" id="annBg5"><i class="fa-solid fa-image"></i></div>
             <img src="" alt="Announce 5" class="banner-bg-img" id="annImg5" style="display: none;">
+          </div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn6').click()">
+            <div class="banner-placeholder" id="annBg6"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 6" class="banner-bg-img" id="annImg6" style="display: none;">
           </div>
         </div>
 
@@ -2025,7 +2030,7 @@
       bg.style.display = 'none';
     }
 
-    const SLOT_TYPES = ['banner1', 'banner2', 'ann1', 'ann2', 'ann3', 'ann4', 'ann5'];
+    const SLOT_TYPES = ['banner1', 'banner2', 'ann1', 'ann2', 'ann3', 'ann4', 'ann5', 'ann6'];
 
     function loadImagesFromStorage() {
       const savedAvatar = localStorage.getItem('thaid_avatar');
@@ -2054,6 +2059,12 @@
         const saved = localStorage.getItem('thaid_' + type);
         if (saved) setSlotImage(type, saved);
       });
+            const savedAnn6 = localStorage.getItem('thaid_ann6');
+      if (savedAnn6) { 
+        document.getElementById('annImg6').src = savedAnn6; 
+        document.getElementById('annImg6').style.display = 'block'; 
+        document.getElementById('annBg6').style.display = 'none'; 
+      }
 
       syncClones();
     }
