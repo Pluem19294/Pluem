@@ -1249,16 +1249,9 @@
 
         <div class="announcement-vertical-list">
                     <!-- 👇 กรอบประกาศสีน้ำเงิน (แบบอัปโหลดรูปได้) -->
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnnBlue').click()" style="border: 2px solid #303790;">
-            <div class="banner-placeholder" id="annBgBlue"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce Blue" class="banner-bg-img" id="annImgBlue" style="display: none;">
-          </div>
+          
                     <!-- 👇 เส้นคั่นลายไทย -->
-          <div style="text-align: center; margin: 5px 0; color: #d1d5db; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 10px;">
-            <span style="height: 1px; width: 40%; background: #e5e7eb;"></span>
-            <span>❖</span>
-            <span style="height: 1px; width: 40%; background: #e5e7eb;"></span>
-          </div>
+          
           <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn1').click()">
             <div class="banner-placeholder" id="annBg1"><i class="fa-solid fa-image"></i></div>
             <img src="" alt="Announce 1" class="banner-bg-img" id="annImg1" style="display: none;">
@@ -2054,7 +2047,7 @@
       bg.style.display = 'none';
     }
 
-    const SLOT_TYPES = ['banner1', 'banner2', 'ann1', 'ann2', 'ann3', 'ann4', 'ann5', 'ann6', 'annBlue'];
+    const SLOT_TYPES = ['banner1', 'banner2', 'ann1', 'ann2', 'ann3', 'ann4', 'ann5', 'ann6'];
 
     function loadImagesFromStorage() {
       const savedAvatar = localStorage.getItem('thaid_avatar');
