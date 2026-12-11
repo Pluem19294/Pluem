@@ -1091,9 +1091,9 @@
       display: none; /* 👈 ค่าเริ่มต้น: ซ่อนลายน้ำทั้งหมดไว้ก่อน */
     }
 
-    /* 👇 สั่งให้แสดงลายน้ำเฉพาะจุดที่ต้องการ */
-    #watermark { 
-      display: block; /* แสดงที่หน้าบัตรด้านหน้า */
+    /* 👇 เพิ่มบรรทัดนี้ เพื่อบังคับซ่อน watermarkBack */
+    #watermarkBack {
+      display: none !important;
     }
     #watermarkExpanded { 
       display: block; /* แสดงที่ตอนขยายบัตรด้านหน้า */
