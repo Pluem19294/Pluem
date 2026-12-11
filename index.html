@@ -1168,6 +1168,14 @@
     .watermark-container.glow img {
       filter: drop-shadow(0 0 4px rgba(48, 55, 144, 0.4));
     }
+    /* 👇 บังคับซ่อนลายน้ำหลังบัตรแบบถาวร */
+.card-back .watermark-container,
+#watermarkBack,
+#watermarkHoloBack {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
 
   </style>
 </head>
