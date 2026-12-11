@@ -1102,8 +1102,8 @@
         /* 👇 ถ้าบัตรถูกพลิก (หันไปหน้า背面) ให้ซ่อนลายน้ำด้านหน้าทันที */
     .card-inner.is-flipped #watermark {
       opacity: 0 !important;
-      /* 👇 รอ 0.3 วินาที (ให้การ์ดเริ่มหมุน) แล้วค่อยๆ จางหายไปใน 0.2 วินาที */
-      transition: opacity 0.2s ease 0.3s !important; 
+      /* 👇 รอ 0.6 วินาที (ให้การ์ดหมุนไปครึ่งทางก่อน) แล้วค่อยเฟดหายใน 0.4 วินาที */
+      transition: opacity 0.4s ease 0.6s !important; 
     }
     #watermarkExpanded { 
       display: block !important; 
@@ -2538,7 +2538,8 @@
 
       const bgPos = `${posX}% ${posY}%`;
       // 👇 เพิ่มบรรทัดนี้: สลับแกน X กับ Y สำหรับตอนขยาย (เพราะจอหมุน 90 องศา)
-      const bgPosExpanded = `${posY}% ${posX}%`; 
+      // 👇 แก้บรรทัดนี้: ใช้ 100 - posY เพื่อกลับทิศทางการเอียง (เพราะจอหมุน 90 องศา)
+      const bgPosExpanded = `${100 - posY}% ${posX}%`; 
 
 
       // อัปเดตทุกตัวที่พบ
