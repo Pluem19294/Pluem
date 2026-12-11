@@ -1078,6 +1078,31 @@
       color: #555;
       line-height: 1.4;
     }
+        /* =========================================
+       🌟 สไตล์สำหรับลายน้ำขยับ (Gyroscope Watermark)
+       ========================================= */
+    .watermark-container {
+      position: absolute;
+      top: 50%; 
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 45%; /* ขนาดของลายน้ำ (ปรับได้ตามชอบ) */
+      pointer-events: none; /* เพื่อไม่ให้ทับการกดปุ่ม */
+      z-index: 2; /* ให้อยู่เหนือรูปบัตรแต่ใต้ปุ่ม */
+      opacity: 0.15; /* ความจางของลายน้ำ (เหมือนในบัตรจริง) */
+      transition: transform 0.1s linear; /* ทำให้การขยับลื่นไหล */
+      will-change: transform;
+    }
+    .watermark-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    /* เพิ่ม Effect เรืองแสงให้ตรา (ถ้าอยากได้) */
+    .watermark-container.glow img {
+      filter: drop-shadow(0 0 4px rgba(48, 55, 144, 0.4));
+    }
 
   </style>
 </head>
@@ -1129,6 +1154,11 @@
 
             <div class="card-front">
               <img src="" alt="Front ID" class="card-image" id="idFrontImg" style="background: #e2e8f0; display: none;">
+                            <!-- 👇 เพิ่มลายน้ำตรงนี้ -->
+              <div class="watermark-container glow" id="watermark">
+                <img src="watermark.png" alt="Watermark">
+              </div>
+              <!-- จบลายน้ำ -->
 
               <div id="frontUploadPrompt" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: #f1f5f9; color:#64748b;">
                 <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
@@ -2366,6 +2396,59 @@
         location.reload();
       }
     } // 👈 ปิดฟังก์ชัน resetImages ตรงนี้
+        // ==========================================
+    // 🌟 ระบบเอียงลายน้ำตามมือถือ (Gyroscope)
+    // ==========================================
+    let lastX = 0;
+    let lastY = 0;
+    
+    function handleOrientation(event) {
+      const watermark = document.getElementById('watermark');
+      if (!watermark) return;
+
+      // ค่าจากเซ็นเซอร์ (beta = ซ้าย/ขวา, gamma = หน้า/หลัง)
+      // ค่าปกติจะอยู่ระหว่าง -90 ถึง 90
+      let beta = event.beta || 0; 
+      let gamma = event.gamma || 0;
+
+      // จำกัดค่าไม่ให้เกิน 45 องศา (เพื่อไม่ให้ลายน้ำหลุดจอ)
+      const maxTilt = 45;
+      beta = Math.max(-maxTilt, Math.min(maxTilt, beta));
+      gamma = Math.max(-maxTilt, Math.min(maxTilt, gamma));
+
+      // คำนวณการขยับ (สวนทางกับมือถือเพื่อให้เหมือนลายน้ำลอยอยู่ข้างหลัง)
+      // คูณด้วย 0.2 เพื่อให้ขยับนิดเดียว (Parallax)
+      const moveX = -(gamma * 0.2); 
+      const moveY = -(beta * 0.2);
+
+      watermark.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+    }
+
+    // ฟังก์ชันขออนุญาตเข้าถึงเซ็นเซอร์ (สำหรับ iOS)
+    function requestGyroPermission() {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission()
+          .then(permissionState => {
+            if (permissionState === 'granted') {
+              window.addEventListener('deviceorientation', handleOrientation);
+            }
+          })
+          .catch(console.error);
+      } else {
+        // Android หรือเบราว์เซอร์อื่นๆ ที่ไม่ต้องขออนุญาต
+        window.addEventListener('deviceorientation', handleOrientation);
+      }
+    }
+
+    // เมื่อโหลดเสร็จ ให้เริ่มดักจับทันที (หรือดักจับตอนผู้ใช้กดโดนหน้าจอ เพื่อให้ iOS ยอมให้ใช้)
+    window.addEventListener('load', () => {
+      // สำหรับ iOS จำเป็นต้องขออนุญาตหลังจากการกด (User Interaction)
+      // เราจะดักจับตอนผู้ใช้กดที่หน้าจอเป็นครั้งแรก
+      document.body.addEventListener('click', function askPermissionOnce() {
+        requestGyroPermission();
+        document.body.removeEventListener('click', askPermissionOnce);
+      }, { once: true });
+    });
 
     // ==========================================
     // 🌟 ระบบสลับหน้าจอ (Tab Navigation)
