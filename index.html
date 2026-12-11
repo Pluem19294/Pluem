@@ -1236,6 +1236,11 @@
                 <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
                 <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหลัง</p>
               </div>
+                            <!-- 👇 ลายน้ำด้านหลังบัตร -->
+              <div class="watermark-container" id="watermarkBack">
+                <div class="watermark-holo" id="watermarkHoloBack"></div>
+                <img src="watermark.png" alt="Watermark Back" class="watermark-img">
+              </div>
             </div>
 
           </div>
@@ -1845,8 +1850,14 @@
       <div class="expand-zoom-layer" id="expandZoomLayer">
         <div class="expand-card-inner" id="expandedCard">
           <div class="expand-card-front">
-            <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
+          <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
+          
+          <!-- 👇 ลายน้ำตอนขยายบัตร -->
+          <div class="watermark-container" id="watermarkExpanded">
+            <div class="watermark-holo" id="watermarkHoloExpanded"></div>
+            <img src="watermark.png" alt="Watermark Expanded" class="watermark-img">
           </div>
+        </div>
           <div class="expand-card-back">
             <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg" draggable="false">
           </div>
@@ -2478,18 +2489,23 @@
 
     function updateWatermark() {
       const holo = document.getElementById('watermarkHolo');
+      const holoBack = document.getElementById('watermarkHoloBack');
+      const holoExpanded = document.getElementById('watermarkHoloExpanded');
+      
       if (!holo) return;
 
-      // ใช้เทคนิค Lerp ให้การขยับนุ่มนวล
       currentTiltX += (targetTiltX - currentTiltX) * 0.1;
       currentTiltY += (targetTiltY - currentTiltY) * 0.1;
 
-      // แปลงค่าเป็นตำแหน่งสี (0% ถึง 100%)
       const posX = 50 + (currentTiltX * 50); 
       const posY = 50 + (currentTiltY * 50);
 
-      // อัปเดตตำแหน่งสีรุ้ง
-      holo.style.backgroundPosition = `${posX}% ${posY}%`;
+      const bgPos = `${posX}% ${posY}%`;
+
+      // อัปเดตทุกตัวที่พบ
+      if (holo) holo.style.backgroundPosition = bgPos;
+      if (holoBack) holoBack.style.backgroundPosition = bgPos;
+      if (holoExpanded) holoExpanded.style.backgroundPosition = bgPos;
 
       requestAnimationFrame(updateWatermark);
     }
