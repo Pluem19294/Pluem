@@ -1088,20 +1088,15 @@
       width: 100%;
       pointer-events: none;
       z-index: 2;
-      display: none; /* 👈 ค่าเริ่มต้น: ซ่อนลายน้ำทั้งหมดไว้ก่อน */
+      display: none !important; /* 👈 เติม !important เพื่อบังคับซ่อน */
     }
 
-    /* 👇 เพิ่มบรรทัดนี้ เพื่อบังคับซ่อน watermarkBack */
-    #watermarkBack {
-      display: none !important;
-    }
-        /* 👇 สั่งให้แสดงเฉพาะจุดที่ต้องการ (หน้าบัตร และ ตอนขยาย) */
-    #watermark,
-    #watermarkExpanded {
-      display: block !important;
+    /* 👇 สั่งให้แสดงเฉพาะ 2 ตัวนี้เท่านั้น */
+    #watermark { 
+      display: block !important; 
     }
     #watermarkExpanded { 
-      display: block; /* แสดงที่ตอนขยายบัตรด้านหน้า */
+      display: block !important; 
     }
     
 
