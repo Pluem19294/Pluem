@@ -1078,46 +1078,54 @@
       color: #555;
       line-height: 1.4;
     }
-        /* =========================================
-       🌟 สไตล์สำหรับลายน้ำขยับ + สีโฮโลแกรม (Gyroscope Watermark)
+    /* =========================================
+       🌟 สไตล์สำหรับลายน้ำ + สีรุ้งวิ่ง (อัปเดตใหม่)
        ========================================= */
     .watermark-container {
       position: absolute;
       top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%); /* 👈 ล็อกให้อยู่ตรงกลางเป๊ะ ห้ามขยับ */
       width: 45%; /* ขนาดลายน้ำ */
       pointer-events: none;
       z-index: 2;
-      opacity: 0.35; /* ความจาง (ปรับได้) */
-      will-change: transform;
-      overflow: hidden; /* บังคับให้สีรุ้งไม่ทะลุขอบ */
-      border-radius: 50%;
+      /* ไม่ต้องมี opacity ที่นี่ เพื่อให้สีรุ้งเข้ม */
     }
 
-    /* ชั้นที่ 1: เลเยอร์สีรุ้ง (ขยับได้) */
+    /* ตัวรูปครุฑ (อยู่กับที่) */
+    .watermark-img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: block;
+      z-index: 2;
+    }
+
+    /* ชั้นสีรุ้งที่วิ่งอยู่ข้างใน */
     .watermark-holo {
       position: absolute;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 3;
       
-      /* 👇 เปลี่ยนสีให้เป็นโทนพาสเทล (ฟ้า, เขียว, ม่วง, ชมพู) ลดความจัดจ้านลง */
+      /* 👇 สีรุ้งแบบเข้มข้น (เพิ่มความอิ่มตัวของสี) */
       background: linear-gradient(135deg, 
-        rgba(161, 196, 253, 0.4) 0%,  /* ฟ้าอ่อน */
-        rgba(143, 211, 244, 0.4) 20%, /* ฟ้าเข้มนิดๆ */
-        rgba(194, 233, 251, 0.4) 40%, /* ฟ้าสว่าง */
-        rgba(251, 194, 235, 0.4) 60%, /* ชมพูอ่อน */
-        rgba(162, 210, 255, 0.4) 80%, /* ฟ้าอมม่วง */
-        rgba(142, 236, 222, 0.4) 100% /* เขียวมิ้นต์ */
+        #ff9a9e 0%, #fecfef 20%, #a1c4fd 40%, #c2e9fb 60%, #fbc2eb 80%, #8fd3f4 100%
       );
-      background-size: 400% 400%;
+      background-size: 300% 300%; 
       
-      /* 👇 เปลี่ยนการผสมสีให้ดูเป็นโฮโลแกรมจริงๆ */
-      mix-blend-mode: overlay; /* หรือใช้ soft-light ถ้ายังไม่เนียน */
-      
-      transition: background-position 0.1s linear;
-      z-index: 1;
-    }
+      /* 👇 เทคนิคใหม่: ใช้ mask เพื่อให้สีโชว์แค่ในเส้นตรา */
+      -webkit-mask-image: url('watermark.png');
+      -webkit-mask-size: contain;
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-image: url('watermark.png');
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
 
+      mix-blend-mode: overlay; /* ผสมสีให้ดูเป็นโฮโลแกรม */
+      transition: background-position 0.1s linear;
+    }
     /* ชั้นที่ 2: รูปทรงตรา (อยู่ด้านบนสุด) */
     .watermark-img {
       position: relative;
@@ -2439,9 +2447,8 @@
     let lastY = 0;
     
     function handleOrientation(event) {
-      const watermark = document.getElementById('watermark');
       const holo = document.getElementById('watermarkHolo');
-      if (!watermark || !holo) return;
+      if (!holo) return;
 
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
@@ -2450,15 +2457,12 @@
       beta = Math.max(-maxTilt, Math.min(maxTilt, beta));
       gamma = Math.max(-maxTilt, Math.min(maxTilt, gamma));
 
-      const moveX = -(gamma * 0.2); 
-      const moveY = -(beta * 0.2);
-
-      // 👇 ขยับตัวลายน้ำ
-      watermark.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
-
-      // 👇 ขยับสีรุ้ง (คำนวณจากทิศทางการเอียง เพื่อให้สีวิ่ง)
-      const posX = 50 + (gamma * 1.5); 
-      const posY = 50 + (beta * 1.5);
+      // 👇 ขยับแค่ "สีรุ้ง" ที่อยู่ภายในลายน้ำ ไม่ขยับตัวรูป
+      // คูณด้วย 2 เพื่อให้สีวิ่งเร็วและชัดขึ้น
+      const posX = 50 + (gamma * 2); 
+      const posY = 50 + (beta * 2);
+      
+      // อัปเดตตำแหน่งสีรุ้ง (ถ้าสีวิ่งไม่พอ ให้ปรับตัวคูณตรงเลข 2 ลงมา)
       holo.style.backgroundPosition = `${posX}% ${posY}%`;
     }
 
