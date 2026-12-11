@@ -1101,20 +1101,20 @@
     }
 
     /* ชั้นสีรุ้งที่วิ่งอยู่ข้างใน */
-    .watermark-holo {
+        .watermark-holo {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: 3;
       
-      /* 👇 สีรุ้งแบบเต็มสเปกตรัม (เหมือนสี CD หรือโฮโลแกรม) */
-      background: linear-gradient(
-        135deg, 
+      /* 👇 เปลี่ยนเป็น Conic Gradient (สีรุ้งแบบวงกลม) */
+      background: conic-gradient(
+        from 0deg,
         #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000
       );
-      background-size: 400% 400%; 
+      background-size: 200% 200%; 
+      background-position: center;
       
-      /* ตัดสีให้อยู่ในรูปทรงของตรา */
       -webkit-mask-image: url('watermark.png');
       -webkit-mask-size: contain;
       -webkit-mask-position: center;
@@ -1124,13 +1124,11 @@
       mask-position: center;
       mask-repeat: no-repeat;
 
-      /* ผสมสีให้สว่างแบบโฮโลแกรม */
-      mix-blend-mode: screen; /* หรือลองเปลี่ยนเป็น hard-light / overlay */
+      mix-blend-mode: screen;
+      opacity: 0.7; 
       
-      /* เพิ่มความโปร่งใสเล็กน้อยไม่ให้แสบตาเกินไป */
-      opacity: 0.8; 
-      
-      transition: background-position 0.1s linear;
+      /* ลบ transition ออก เพราะเราจะใช้ JS คุมความสมูทแทน */
+      transition: none; 
     }
     /* ชั้นที่ 2: รูปทรงตรา (อยู่ด้านบนสุด) */
     .watermark-img {
@@ -2446,30 +2444,72 @@
         location.reload();
       }
     } // 👈 ปิดฟังก์ชัน resetImages ตรงนี้
-        // ==========================================
-    // 🌟 ระบบเอียงลายน้ำตามมือถือ (Gyroscope)
+            // ==========================================
+    // 🌟 ระบบเอียงลายน้ำตามมือถือ (Smooth Lerp + Gyroscope)
     // ==========================================
-    let lastX = 0;
-    let lastY = 0;
-    
-    function handleOrientation(event) {
-      const holo = document.getElementById('watermarkHolo');
-      if (!holo) return;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let isAnimating = false;
 
+    function handleOrientation(event) {
+      // รับค่าการเอียง (จำกัดไม่ให้เกิน 30 องศา เพื่อไม่ให้สีวิ่ง太快เกินไป)
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
-      // จำกัดการเอียงไม่ให้เกิน 45 องศา
-      const maxTilt = 45;
-      beta = Math.max(-maxTilt, Math.min(maxTilt, beta));
-      gamma = Math.max(-maxTilt, Math.min(maxTilt, gamma));
+      const maxTilt = 30;
+      targetTiltY = Math.max(-maxTilt, Math.min(maxTilt, beta)) / maxTilt;   // -1 ถึง 1
+      targetTiltX = Math.max(-maxTilt, Math.min(maxTilt, gamma)) / maxTilt;  // -1 ถึง 1
 
-      // 👇 สั่งให้ "แค่สีรุ้ง" วิ่งไปมา (ไม่มีการขยับตัว watermark แล้ว)
-      const posX = 50 + (gamma * 2); 
-      const posY = 50 + (beta * 2);
-      
-      holo.style.backgroundPosition = `${posX}% ${posY}%`;
+      // ถ้าระบบแอนิเมชันยังไม่เริ่ม ให้เริ่มทำงาน
+      if (!isAnimating) {
+        isAnimating = true;
+        requestAnimationFrame(updateWatermark);
+      }
     }
+
+    function updateWatermark() {
+      const holo = document.getElementById('watermarkHolo');
+      if (!holo) return;
+
+      // ใช้เทคนิค Lerp (Linear Interpolation) เพื่อให้การขยับนุ่มนวล
+      // 0.1 คือความเร็วในการตาม (ยิ่งน้อยยิ่งนุ่ม แต่จะช้าลง)
+      currentTiltX += (targetTiltX - currentTiltX) * 0.1;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.1;
+
+      // แปลงค่าการเอียง (-1 ถึง 1) เป็นตำแหน่งสี (0% ถึง 100%)
+      const posX = 50 + (currentTiltX * 50); 
+      const posY = 50 + (currentTiltY * 50);
+
+      // อัปเดตตำแหน่งสีรุ้ง
+      holo.style.backgroundPosition = `${posX}% ${posY}%`;
+
+      // วาดเฟรมถัดไปเรื่อยๆ
+      requestAnimationFrame(updateWatermark);
+    }
+
+    // ฟังก์ชันขออนุญาต (เหมือนเดิม)
+    function requestGyroPermission() {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission()
+          .then(permissionState => {
+            if (permissionState === 'granted') {
+              window.addEventListener('deviceorientation', handleOrientation);
+            }
+          })
+          .catch(console.error);
+      } else {
+        window.addEventListener('deviceorientation', handleOrientation);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      document.body.addEventListener('click', function askPermissionOnce() {
+        requestGyroPermission();
+        document.body.removeEventListener('click', askPermissionOnce);
+      }, { once: true });
+    });
 
     // ฟังก์ชันขออนุญาตเข้าถึงเซ็นเซอร์ (สำหรับ iOS)
     function requestGyroPermission() {
