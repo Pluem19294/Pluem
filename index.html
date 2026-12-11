@@ -2078,6 +2078,11 @@
     let hasBackImage = false;
 
     window.onload = function() {
+      // 👇 เพิ่ม 3 บรรทัดนี้ เพื่อลบลายน้ำด้านหลังบัตรทิ้งถาวร
+      const backWatermark = document.getElementById('watermarkBack');
+      if (backWatermark) backWatermark.remove();
+      // --------------------------------------------------
+
       updateBannerWidths();
       setupLoop();
       updateBannerWidths();
