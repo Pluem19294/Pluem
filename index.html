@@ -1079,19 +1079,43 @@
       line-height: 1.4;
     }
         /* =========================================
-       🌟 สไตล์สำหรับลายน้ำขยับ (Gyroscope Watermark)
+       🌟 สไตล์สำหรับลายน้ำขยับ + สีโฮโลแกรม (Gyroscope Watermark)
        ========================================= */
     .watermark-container {
       position: absolute;
-      top: 50%; 
-      left: 50%;
+      top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      width: 45%; /* ขนาดของลายน้ำ (ปรับได้ตามชอบ) */
-      pointer-events: none; /* เพื่อไม่ให้ทับการกดปุ่ม */
-      z-index: 2; /* ให้อยู่เหนือรูปบัตรแต่ใต้ปุ่ม */
-      opacity: 0.15; /* ความจางของลายน้ำ (เหมือนในบัตรจริง) */
-      transition: transform 0.1s linear; /* ทำให้การขยับลื่นไหล */
+      width: 45%; /* ขนาดลายน้ำ */
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.35; /* ความจาง (ปรับได้) */
       will-change: transform;
+      overflow: hidden; /* บังคับให้สีรุ้งไม่ทะลุขอบ */
+      border-radius: 50%;
+    }
+
+    /* ชั้นที่ 1: เลเยอร์สีรุ้ง (ขยับได้) */
+    .watermark-holo {
+      position: absolute;
+      top: -50%; left: -50%; /* ขยายใหญ่กว่ากรอบเพื่อให้สีวิ่งได้ */
+      width: 200%; height: 200%;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 20%, #a1c4fd 40%, #c2e9fb 60%, #fbc2eb 80%, #8fd3f4 100%);
+      background-size: 400% 400%; /* จำเป็นสำหรับการขยับสี */
+      mix-blend-mode: multiply; /* ผสมสีให้เข้ากับพื้นหลัง */
+      transition: background-position 0.1s linear;
+      z-index: 1;
+    }
+
+    /* ชั้นที่ 2: รูปทรงตรา (อยู่ด้านบนสุด) */
+    .watermark-img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: block;
+      z-index: 2;
+      /* ทำให้รูปเป็นสีขาวเพื่อให้สีรุ้งด้านหลังโชว์ขึ้นมา */
+      filter: brightness(0) invert(1); 
+      mix-blend-mode: multiply; /* บังคับให้สีขาวด้านบนผสมกับสีรุ้ง */
     }
     .watermark-container img {
       width: 100%;
@@ -1154,11 +1178,11 @@
 
             <div class="card-front">
               <img src="" alt="Front ID" class="card-image" id="idFrontImg" style="background: #e2e8f0; display: none;">
-                            <!-- 👇 เพิ่มลายน้ำตรงนี้ -->
-              <div class="watermark-container glow" id="watermark">
-                <img src="watermark.png" alt="Watermark">
+                             <!-- 👇 ลายน้ำแบบโฮโลแกรม -->
+              <div class="watermark-container" id="watermark">
+                <div class="watermark-holo" id="watermarkHolo"></div>
+                <img src="watermark.png" alt="Watermark" class="watermark-img">
               </div>
-              <!-- จบลายน้ำ -->
 
               <div id="frontUploadPrompt" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: #f1f5f9; color:#64748b;">
                 <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
@@ -2404,24 +2428,26 @@
     
     function handleOrientation(event) {
       const watermark = document.getElementById('watermark');
-      if (!watermark) return;
+      const holo = document.getElementById('watermarkHolo');
+      if (!watermark || !holo) return;
 
-      // ค่าจากเซ็นเซอร์ (beta = ซ้าย/ขวา, gamma = หน้า/หลัง)
-      // ค่าปกติจะอยู่ระหว่าง -90 ถึง 90
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
-      // จำกัดค่าไม่ให้เกิน 45 องศา (เพื่อไม่ให้ลายน้ำหลุดจอ)
       const maxTilt = 45;
       beta = Math.max(-maxTilt, Math.min(maxTilt, beta));
       gamma = Math.max(-maxTilt, Math.min(maxTilt, gamma));
 
-      // คำนวณการขยับ (สวนทางกับมือถือเพื่อให้เหมือนลายน้ำลอยอยู่ข้างหลัง)
-      // คูณด้วย 0.2 เพื่อให้ขยับนิดเดียว (Parallax)
       const moveX = -(gamma * 0.2); 
       const moveY = -(beta * 0.2);
 
+      // 👇 ขยับตัวลายน้ำ
       watermark.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+
+      // 👇 ขยับสีรุ้ง (คำนวณจากทิศทางการเอียง เพื่อให้สีวิ่ง)
+      const posX = 50 + (gamma * 1.5); 
+      const posY = 50 + (beta * 1.5);
+      holo.style.backgroundPosition = `${posX}% ${posY}%`;
     }
 
     // ฟังก์ชันขออนุญาตเข้าถึงเซ็นเซอร์ (สำหรับ iOS)
