@@ -1102,7 +1102,8 @@
         /* 👇 ถ้าบัตรถูกพลิก (หันไปหน้า背面) ให้ซ่อนลายน้ำด้านหน้าทันที */
     .card-inner.is-flipped #watermark {
       opacity: 0 !important;
-      transition: opacity 0s !important; /* หายทันที ไม่ต้องรอ */
+      /* 👇 รอ 0.3 วินาที (ให้การ์ดเริ่มหมุน) แล้วค่อยๆ จางหายไปใน 0.2 วินาที */
+      transition: opacity 0.2s ease 0.3s !important; 
     }
     #watermarkExpanded { 
       display: block !important; 
@@ -1186,6 +1187,12 @@
   visibility: hidden !important;
   opacity: 0 !important;
 }
+    /* 👇 ซ่อนลายน้ำตอนขยายบัตร เมื่อพลิกไปด้านหลัง */
+    .expand-card-inner.is-flipped #watermarkExpanded {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      display: none !important;
+    }
 /* 👇 เพิ่มโค้ดนี้ต่อจากของเดิม (เพื่อแก้บั๊ก Safari) */
 
   </style>
@@ -2530,6 +2537,9 @@
       const posY = 50 + (currentTiltY * 50);
 
       const bgPos = `${posX}% ${posY}%`;
+      // 👇 เพิ่มบรรทัดนี้: สลับแกน X กับ Y สำหรับตอนขยาย (เพราะจอหมุน 90 องศา)
+      const bgPosExpanded = `${posY}% ${posX}%`; 
+
 
       // อัปเดตทุกตัวที่พบ
       if (holo) holo.style.backgroundPosition = bgPos;
