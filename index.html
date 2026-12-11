@@ -1100,20 +1100,26 @@
       z-index: 2;
     }
 
-    /* ชั้นสีรุ้งที่วิ่งอยู่ข้างใน */
-        .watermark-holo {
+    .watermark-holo {
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: 3;
       
-      /* 👇 เปลี่ยนเป็น Conic Gradient (สีรุ้งแบบวงกลม) */
-      background: conic-gradient(
-        from 0deg,
-        #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000
+      /* 👇 เปลี่ยนเป็น Linear Gradient แนวนอน (ซ้ายไปขวา) */
+      background: linear-gradient(
+        90deg, 
+        rgba(255, 154, 158, 0.8) 0%,   /* ชมพูอ่อน */
+        rgba(254, 207, 239, 0.8) 15%,  /* ชมพูพาสเทล */
+        rgba(161, 196, 253, 0.8) 30%,  /* ฟ้าอ่อน */
+        rgba(194, 233, 251, 0.8) 45%,  /* ฟ้าสว่าง */
+        rgba(251, 194, 235, 0.8) 60%,  /* ชมพู */
+        rgba(143, 211, 244, 0.8) 75%,  /* ฟ้าเข้ม */
+        rgba(255, 154, 158, 0.8) 100%  /* วนกลับมาชมพู */
       );
-      background-size: 200% 200%; 
-      background-position: center;
+      
+      /* 👇 ขยายขนาดพื้นหลังให้ใหญ่ขึ้น เพื่อให้สีไหลเวียนได้เต็มที่ */
+      background-size: 200% 100%; 
       
       -webkit-mask-image: url('watermark.png');
       -webkit-mask-size: contain;
@@ -1124,11 +1130,13 @@
       mask-position: center;
       mask-repeat: no-repeat;
 
-      mix-blend-mode: screen;
-      opacity: 0.7; 
+      /* 👇 ใช้ overlay เพื่อให้สีกลืนกับลายน้ำ */
+      mix-blend-mode: overlay;
       
-      /* ลบ transition ออก เพราะเราจะใช้ JS คุมความสมูทแทน */
-      transition: none; 
+      /* เพิ่มความโปร่งใสให้ดูเป็นโฮโลแกรมจางๆ */
+      opacity: 0.6; 
+      
+      transition: background-position 0.1s linear;
     }
     /* ชั้นที่ 2: รูปทรงตรา (อยู่ด้านบนสุด) */
     .watermark-img {
