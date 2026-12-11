@@ -1107,13 +1107,14 @@
       width: 100%; height: 100%;
       z-index: 3;
       
-      /* 👇 สีรุ้งแบบเข้มข้น (เพิ่มความอิ่มตัวของสี) */
-      background: linear-gradient(135deg, 
-        #ff9a9e 0%, #fecfef 20%, #a1c4fd 40%, #c2e9fb 60%, #fbc2eb 80%, #8fd3f4 100%
+      /* 👇 สีรุ้งแบบเต็มสเปกตรัม (เหมือนสี CD หรือโฮโลแกรม) */
+      background: linear-gradient(
+        135deg, 
+        #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000
       );
-      background-size: 300% 300%; 
+      background-size: 400% 400%; 
       
-      /* 👇 เทคนิคใหม่: ใช้ mask เพื่อให้สีโชว์แค่ในเส้นตรา */
+      /* ตัดสีให้อยู่ในรูปทรงของตรา */
       -webkit-mask-image: url('watermark.png');
       -webkit-mask-size: contain;
       -webkit-mask-position: center;
@@ -1123,7 +1124,12 @@
       mask-position: center;
       mask-repeat: no-repeat;
 
-      mix-blend-mode: overlay; /* ผสมสีให้ดูเป็นโฮโลแกรม */
+      /* ผสมสีให้สว่างแบบโฮโลแกรม */
+      mix-blend-mode: screen; /* หรือลองเปลี่ยนเป็น hard-light / overlay */
+      
+      /* เพิ่มความโปร่งใสเล็กน้อยไม่ให้แสบตาเกินไป */
+      opacity: 0.8; 
+      
       transition: background-position 0.1s linear;
     }
     /* ชั้นที่ 2: รูปทรงตรา (อยู่ด้านบนสุด) */
@@ -2453,16 +2459,15 @@
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
+      // จำกัดการเอียงไม่ให้เกิน 45 องศา
       const maxTilt = 45;
       beta = Math.max(-maxTilt, Math.min(maxTilt, beta));
       gamma = Math.max(-maxTilt, Math.min(maxTilt, gamma));
 
-      // 👇 ขยับแค่ "สีรุ้ง" ที่อยู่ภายในลายน้ำ ไม่ขยับตัวรูป
-      // คูณด้วย 2 เพื่อให้สีวิ่งเร็วและชัดขึ้น
+      // 👇 สั่งให้ "แค่สีรุ้ง" วิ่งไปมา (ไม่มีการขยับตัว watermark แล้ว)
       const posX = 50 + (gamma * 2); 
       const posY = 50 + (beta * 2);
       
-      // อัปเดตตำแหน่งสีรุ้ง (ถ้าสีวิ่งไม่พอ ให้ปรับตัวคูณตรงเลข 2 ลงมา)
       holo.style.backgroundPosition = `${posX}% ${posY}%`;
     }
 
