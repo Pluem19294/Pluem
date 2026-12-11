@@ -1097,11 +1097,23 @@
     /* ชั้นที่ 1: เลเยอร์สีรุ้ง (ขยับได้) */
     .watermark-holo {
       position: absolute;
-      top: -50%; left: -50%; /* ขยายใหญ่กว่ากรอบเพื่อให้สีวิ่งได้ */
+      top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 20%, #a1c4fd 40%, #c2e9fb 60%, #fbc2eb 80%, #8fd3f4 100%);
-      background-size: 400% 400%; /* จำเป็นสำหรับการขยับสี */
-      mix-blend-mode: multiply; /* ผสมสีให้เข้ากับพื้นหลัง */
+      
+      /* 👇 เปลี่ยนสีให้เป็นโทนพาสเทล (ฟ้า, เขียว, ม่วง, ชมพู) ลดความจัดจ้านลง */
+      background: linear-gradient(135deg, 
+        rgba(161, 196, 253, 0.4) 0%,  /* ฟ้าอ่อน */
+        rgba(143, 211, 244, 0.4) 20%, /* ฟ้าเข้มนิดๆ */
+        rgba(194, 233, 251, 0.4) 40%, /* ฟ้าสว่าง */
+        rgba(251, 194, 235, 0.4) 60%, /* ชมพูอ่อน */
+        rgba(162, 210, 255, 0.4) 80%, /* ฟ้าอมม่วง */
+        rgba(142, 236, 222, 0.4) 100% /* เขียวมิ้นต์ */
+      );
+      background-size: 400% 400%;
+      
+      /* 👇 เปลี่ยนการผสมสีให้ดูเป็นโฮโลแกรมจริงๆ */
+      mix-blend-mode: overlay; /* หรือใช้ soft-light ถ้ายังไม่เนียน */
+      
       transition: background-position 0.1s linear;
       z-index: 1;
     }
@@ -1113,9 +1125,9 @@
       height: auto;
       display: block;
       z-index: 2;
-      /* ทำให้รูปเป็นสีขาวเพื่อให้สีรุ้งด้านหลังโชว์ขึ้นมา */
-      filter: brightness(0) invert(1); 
-      mix-blend-mode: multiply; /* บังคับให้สีขาวด้านบนผสมกับสีรุ้ง */
+      filter: brightness(0) invert(1); /* ทำให้รูปเป็นสีขาว */
+      mix-blend-mode: normal; /* 👈 เปลี่ยนเป็น normal เพื่อไม่ให้สีข้างหลังทะลุผ่านรูปขาวจนดำ */
+      opacity: 0.8; /* 👈 ปรับความจางของตัวรูปตรา */
     }
     .watermark-container img {
       width: 100%;
