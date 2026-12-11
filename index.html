@@ -1088,6 +1088,12 @@
       width: 100%; /* ขนาดลายน้ำ */
       pointer-events: none;
       z-index: 2;
+      display: none; /* 👈 เพิ่มบรรทัดนี้ เพื่อซ่อนลายน้ำทั้งหมด */
+          /* 👇 สั่งให้แสดงลายน้ำเฉพาะในกล่องที่กำหนด */
+    #watermark, 
+    #watermarkExpanded {
+      display: block; 
+    }
       /* ไม่ต้องมี opacity ที่นี่ เพื่อให้สีรุ้งเข้ม */
     }
 
@@ -1104,7 +1110,7 @@
       position: absolute;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      z-index: 3;
+      z-index: 10;
       
       /* 👇 เปลี่ยนเป็น Linear Gradient แนวนอน (ซ้ายไปขวา) */
       background: linear-gradient(
@@ -1144,7 +1150,7 @@
       width: 100%;
       height: auto;
       display: block;
-      z-index: 2;
+      z-index: 9;
       filter: brightness(0) invert(1); /* ทำให้รูปเป็นสีขาว */
       mix-blend-mode: normal; /* 👈 เปลี่ยนเป็น normal เพื่อไม่ให้สีข้างหลังทะลุผ่านรูปขาวจนดำ */
       opacity: 0.8; /* 👈 ปรับความจางของตัวรูปตรา */
