@@ -1094,6 +1094,15 @@
     /* 👇 สั่งให้แสดงเฉพาะ 2 ตัวนี้เท่านั้น */
     #watermark { 
       display: block !important; 
+      opacity: 1; /* ค่าเริ่มต้น: แสดงผลชัดเจน */
+      
+      /* 👇 เวลาพลิกกลับมาหน้า ให้รอการ์ดพลิกไปได้สัก 0.6 วิ (ครึ่งทาง) แล้วค่อยๆ เฟดขึ้นมา */
+      transition: opacity 0.3s ease 0.6s; 
+    }
+        /* 👇 ถ้าบัตรถูกพลิก (หันไปหน้า背面) ให้ซ่อนลายน้ำด้านหน้าทันที */
+    .card-inner.is-flipped #watermark {
+      opacity: 0 !important;
+      transition: opacity 0s !important; /* หายทันที ไม่ต้องรอ */
     }
     #watermarkExpanded { 
       display: block !important; 
@@ -1177,9 +1186,6 @@
   opacity: 0 !important;
 }
 /* 👇 เพิ่มโค้ดนี้ต่อจากของเดิม (เพื่อแก้บั๊ก Safari) */
-.card-inner.is-flipped #watermark {
-  display: none !important;
-}
 
   </style>
 </head>
