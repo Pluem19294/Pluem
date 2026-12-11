@@ -1140,11 +1140,11 @@
       mask-position: center;
       mask-repeat: no-repeat;
 
-      /* 👇 ใช้ overlay เพื่อให้สีกลืนกับลายน้ำ */
-      mix-blend-mode: overlay;
+      /* 👇 เปลี่ยนการผสมสีให้กลืนกับพื้นหลัง */
+      mix-blend-mode: soft-light; /* หรือใช้ overlay, multiply, color-burn ตามชอบ */
       
       /* เพิ่มความโปร่งใสให้ดูเป็นโฮโลแกรมจางๆ */
-      opacity: 0.6; 
+      opacity: 0.5; 
       
       transition: background-position 0.1s linear;
     }
