@@ -1144,7 +1144,7 @@
       );
       
       /* 👇 ขยายพื้นหลังให้ใหญ่ขึ้นอีกนิด สีจะได้ไม่ถี่เกินไปจนดูเป็นแท่ง */
-      background-size: 200% 100%; 
+      background-size: 200% 200%; 
       
       -webkit-mask-image: url('watermark.png');
       -webkit-mask-size: contain;
@@ -2519,7 +2519,7 @@
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
-      const maxTilt = 15;
+      const maxTilt = 10;
       targetTiltY = Math.max(-maxTilt, Math.min(maxTilt, beta)) / maxTilt;
       targetTiltX = Math.max(-maxTilt, Math.min(maxTilt, gamma)) / maxTilt;
 
@@ -2543,8 +2543,8 @@
 
       const bgPos = `${posX}% ${posY}%`;
       // 👇 เพิ่มบรรทัดนี้: สลับแกน X กับ Y สำหรับตอนขยาย (เพราะจอหมุน 90 องศา)
-      // 👇 แก้บรรทัดนี้: สลับเอา posY ไปไว้หน้า และ posX ไปไว้หลัง
-      const bgPosExpanded = `${posY}% ${posX}%`; 
+      // 👇 ใช้ค่านี้ ถ้าตอนซูมแล้วเอียงขึ้น-ลงแล้วลายน้ำวิ่งขึ้น-ลง
+      const bgPosExpanded = `${posX}% ${posY}%`; 
 
 
       // อัปเดตทุกตัวที่พบ
