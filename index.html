@@ -1102,11 +1102,15 @@
         /* 👇 ถ้าบัตรถูกพลิก (หันไปหน้า背面) ให้ซ่อนลายน้ำด้านหน้าทันที */
     .card-inner.is-flipped #watermark {
       opacity: 0 !important;
-      /* 👇 รอ 0.6 วินาที (ให้การ์ดหมุนไปครึ่งทางก่อน) แล้วค่อยเฟดหายใน 0.4 วินาที */
-      transition: opacity 0.4s ease 0.6s !important; 
+      /* 👇 เปลี่ยนเป็น 0.6s ease 0s (จางหายทันที แต่ใช้เวลา 0.6 วินาทีในการหาย) */
+      transition: opacity 0.6s ease 0s !important; 
     }
     #watermarkExpanded { 
       display: block !important; 
+      opacity: 1;
+      
+      /* 👇 รอ 0.8 วินาที (การ์ดใช้เวลา 1.2 วิในการหมุน) แล้วค่อยเฟดโผล่มาใน 0.4 วิ */
+      transition: opacity 0.4s ease 0.8s !important;
     }
     
 
@@ -1195,6 +1199,7 @@
       opacity: 0 !important;
       visibility: hidden !important;
       display: none !important;
+      transition: none !important; /* หายทันที */
     }
 /* 👇 เพิ่มโค้ดนี้ต่อจากของเดิม (เพื่อแก้บั๊ก Safari) */
 
@@ -2541,8 +2546,8 @@
 
       const bgPos = `${posX}% ${posY}%`;
       // 👇 เพิ่มบรรทัดนี้: สลับแกน X กับ Y สำหรับตอนขยาย (เพราะจอหมุน 90 องศา)
-      // 👇 แก้บรรทัดนี้: ใช้ 100 - posY เพื่อกลับทิศทางการเอียง (เพราะจอหมุน 90 องศา)
-      const bgPosExpanded = `${100 - posY}% ${posX}%`; 
+      // 👇 แก้บรรทัดนี้: สลับเอา posY ไปไว้หน้า และ posX ไปไว้หลัง
+      const bgPosExpanded = `${posY}% ${posX}%`; 
 
 
       // อัปเดตทุกตัวที่พบ
