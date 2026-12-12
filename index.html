@@ -1108,8 +1108,9 @@
     #watermarkExpanded { 
       display: block !important; 
       opacity: 1;
-      /* 👇 รอ 0.8 วิ (ให้การ์ดหมุนเกือบเสร็จ) แล้วค่อยโผล่มา */
-      transition: opacity 0.4s ease 0.8s !important;
+      
+      /* 👇 ลดดีเลย์จาก 0.8s เหลือ 0.5s (ให้โผล่เร็วขึ้น) */
+      transition: opacity 0.3s ease 0.5s !important;
     }
     
 
@@ -1196,11 +1197,10 @@
     /* 👇 ซ่อนลายน้ำตอนขยายบัตร เมื่อพลิกไปด้านหลัง */
     .expand-card-inner.is-flipped #watermarkExpanded {
       opacity: 0 !important;
-      visibility: hidden !important;
-      /* ❌ ลบ display: none ออก */
+      /* ❌ ลบบรรทัด visibility และ display: none; ออกให้หมด */
       
-      /* 👇 เพิ่มดีเลย์ให้หายช้าๆ เหมือนตอนไม่ขยาย */
-      transition: opacity 0.4s ease 0.2s !important; 
+      /* 👇 เพิ่ม transition ให้ค่อยๆ จางหายภายใน 0.4 วินาที */
+      transition: opacity 0.4s ease 0s !important; 
     }
 /* 👇 เพิ่มโค้ดนี้ต่อจากของเดิม (เพื่อแก้บั๊ก Safari) */
 
@@ -2523,7 +2523,7 @@
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
-      const maxTilt = 30;
+      const maxTilt = 15;
       targetTiltY = Math.max(-maxTilt, Math.min(maxTilt, beta)) / maxTilt;
       targetTiltX = Math.max(-maxTilt, Math.min(maxTilt, gamma)) / maxTilt;
 
@@ -2539,8 +2539,8 @@
       
       if (!holo) return;
 
-      currentTiltX += (targetTiltX - currentTiltX) * 0.1;
-      currentTiltY += (targetTiltY - currentTiltY) * 0.1;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.2;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.2;
 
       const posX = 50 + (currentTiltX * 50); 
       const posY = 50 + (currentTiltY * 50);
