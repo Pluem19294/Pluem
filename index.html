@@ -1129,7 +1129,7 @@
       
       /* 👇 ปรับ Gradient ให้มีสีกลางแทรก เพื่อให้เปลี่ยนสีเนียนขึ้น */
       background: repeating-linear-gradient(
-        90deg, 
+        135deg, 
         rgba(148, 0, 211, 0.6) 0%,     /* ม่วง */
         rgba(0, 0, 255, 0.6) 12.5%,    /* น้ำเงิน */
         rgba(0, 200, 255, 0.6) 25%,    /* ฟ้าสว่าง */
@@ -2510,48 +2510,53 @@
     let targetTiltY = 0;
     let currentTiltX = 0;
     let currentTiltY = 0;
-    let isAnimating = false;
+    
+    let idleOffset = 0; // 👈 ตัวแปรสำหรับการเลื่อนเอง
+    let lastTime = performance.now(); // ตัวจับเวลา
 
     function handleOrientation(event) {
-      // รับค่าการเอียง (จำกัดไม่ให้เกิน 30 องศา)
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
       const maxTilt = 10;
       targetTiltY = Math.max(-maxTilt, Math.min(maxTilt, beta)) / maxTilt;
       targetTiltX = Math.max(-maxTilt, Math.min(maxTilt, gamma)) / maxTilt;
-
-      if (!isAnimating) {
-        isAnimating = true;
-        requestAnimationFrame(updateWatermark);
-      }
     }
 
-    function updateWatermark() {
-      const holo = document.getElementById('watermarkHolo');
-      const holoExpanded = document.getElementById('watermarkHoloExpanded');
-      
-      if (!holo) return;
+    function updateWatermark(time) {
+      // 1. คำนวณเวลาที่ผ่านไป เพื่อให้การเลื่อนเนียน
+      if (!time) time = performance.now();
+      const delta = (time - lastTime) / 1000; 
+      lastTime = time;
 
+      // 2. เพิ่มการเลื่อนอัตโนมัติ (ความเร็ว 3% ต่อวินาที) *ปรับเลข 3 ได้
+      idleOffset = (idleOffset + delta * 3) % 100; 
+
+      // 3. ค่อยๆ ขยับตามการเอียงมือถือ (Lerp)
       currentTiltX += (targetTiltX - currentTiltX) * 0.2;
       currentTiltY += (targetTiltY - currentTiltY) * 0.2;
 
-      const posX = 50 + (currentTiltX * 50); 
-      const posY = 50 + (currentTiltY * 50);
-
+      // 4. รวมการเอียง + การเลื่อนเอง (แบบทแยง)
+      const posX = 50 + (currentTiltX * 50) + idleOffset; 
+      const posY = 50 + (currentTiltY * 50) + idleOffset; // 👈 ใส่ idleOffset ให้ Y ด้วย จะได้วิ่งเฉียง
+      
       const bgPos = `${posX}% ${posY}%`;
-      // 👇 เพิ่มบรรทัดนี้: สลับแกน X กับ Y สำหรับตอนขยาย (เพราะจอหมุน 90 องศา)
-      // 👇 ใช้ค่านี้ ถ้าตอนซูมแล้วเอียงขึ้น-ลงแล้วลายน้ำวิ่งขึ้น-ลง
       const bgPosExpanded = `${posX}% ${posY}%`; 
 
-
-      // อัปเดตทุกตัวที่พบ
+      const holo = document.getElementById('watermarkHolo');
+      const holoExpanded = document.getElementById('watermarkHoloExpanded');
+      
       if (holo) holo.style.backgroundPosition = bgPos;
-      if (holoExpanded) holoExpanded.style.backgroundPosition = bgPos;
+      if (holoExpanded) holoExpanded.style.backgroundPosition = bgPosExpanded;
 
+      // เรียกฟังก์ชันนี้ซ้ำตลอดเวลา (เพื่อให้แอนิเมชันลื่นไหล)
       requestAnimationFrame(updateWatermark);
     }
 
+    // สั่งให้เริ่มระบบแอนิเมชันทันทีที่โหลดเสร็จ (ไม่ต้องรอให้เอียงก่อน)
+    window.addEventListener('load', () => {
+      requestAnimationFrame(updateWatermark);
+    });
     // ฟังก์ชันขออนุญาต (มีแค่ชุดเดียว)
     function requestGyroPermission() {
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
